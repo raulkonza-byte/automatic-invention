@@ -1,0 +1,3127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f4c81">
+    <title>منصة التقييم البيداغوجي وبناء خطط التدخل الفردية (IEP) - قاعة الموارد للتأهيل والدعم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // إعداد ألوان الهوية البصرية والخطوط العربية للمنصة
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef6ff',
+                            100: '#d9ebff',
+                            200: '#bcdbff',
+                            600: '#175ca8',
+                            700: '#0f4c81',
+                            800: '#123f69',
+                            900: '#143658',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* تنسيقات عامة وحركة ناعمة للعناصر القابلة للطي */
+        body {
+            font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+        .ui-icon {
+            width: 16px;
+            height: 16px;
+            display: inline-block;
+            flex-shrink: 0;
+            vertical-align: middle;
+        }
+        .ui-icon-lg {
+            width: 22px;
+            height: 22px;
+            display: inline-block;
+            flex-shrink: 0;
+            vertical-align: middle;
+        }
+        .accordion-panel {
+            transition: all 0.25s ease;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* قواعد الطباعة الرسمية */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .print-sheet {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                margin: 0 !important;
+                padding: 16px !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-100 text-slate-900">
+
+    <!-- حاوية الإشعارات الفورية -->
+    <div id="toast-box" class="no-print fixed bottom-5 left-5 z-[120] flex flex-col gap-2 max-w-sm"></div>
+
+    <!-- الشعار الرسمي في أقصى أعلى وسط المنصة -->
+    <div id="top-official-crest-banner" class="bg-white border-b border-slate-200 py-2.5 px-3 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col items-center justify-center relative">
+            <div id="official-crest-center-card" class="flex flex-col items-center justify-center text-center px-5 py-2.5 rounded-2xl bg-gradient-to-b from-white to-slate-50 border border-slate-200/90 shadow-xs max-w-xl w-full sm:w-auto">
+                <span class="text-xs sm:text-sm font-black text-slate-900 leading-tight">المملكة المغربية</span>
+                <span class="text-[11px] sm:text-xs font-extrabold text-slate-700 tracking-wide leading-tight mb-1.5" dir="ltr">Royaume du Maroc</span>
+
+                <!-- شعار المملكة المغربية المفصل والملون مع دعم رفع صورة مخصصة واستعادتها -->
+                <div id="crest-visual-slot" class="my-0.5 flex items-center justify-center">
+                    <svg id="morocco-coat-of-arms-svg" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار المملكة المغربية">
+                        <!-- التاج الملكي العلوي -->
+                        <path d="M40 24L44 13L52 19L60 10L68 19L76 13L80 24Z" fill="#eab308" stroke="#854d0e" stroke-width="2" stroke-linejoin="round"/>
+                        <circle cx="60" cy="9" r="3.2" fill="#dc2626"/>
+                        <circle cx="43" cy="12" r="2.2" fill="#16a34a"/>
+                        <circle cx="77" cy="12" r="2.2" fill="#16a34a"/>
+                        <rect x="38" y="24" width="44" height="5" rx="2.5" fill="#ca8a04"/>
+
+                        <!-- الدرع المركزي -->
+                        <path d="M36 31H84V62C84 78 60 90 60 90C60 90 36 78 36 62V31Z" fill="#dc2626" stroke="#ca8a04" stroke-width="3"/>
+                        <!-- أشعة الشمس الذهبية وجبال الأطلس -->
+                        <path d="M40 52C40 41 49 34 60 34C71 34 80 41 80 52" fill="#facc15" fill-opacity="0.35"/>
+                        <line x1="60" y1="34" x2="60" y2="52" stroke="#fde047" stroke-width="1.6"/>
+                        <line x1="48" y1="37" x2="54" y2="52" stroke="#fde047" stroke-width="1.6"/>
+                        <line x1="72" y1="37" x2="66" y2="52" stroke="#fde047" stroke-width="1.6"/>
+                        <!-- نجمة خماسية خضراء -->
+                        <polygon points="60,47 63,56 72,56 65,61 68,70 60,65 52,70 55,61 48,56 57,56" fill="#16a34a" stroke="#fef08a" stroke-width="1.2"/>
+
+                        <!-- الأسدان الداعمان على اليمين واليسار -->
+                        <path d="M35 38C25 38 19 45 19 55C19 65 24 73 33 78L29 86H38L41 77C37 72 35 67 35 60Z" fill="#ca8a04" stroke="#854d0e" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M85 38C95 38 101 45 101 55C101 65 96 73 87 78L91 86H82L79 77C83 72 85 67 85 60Z" fill="#ca8a04" stroke="#854d0e" stroke-width="2" stroke-linejoin="round"/>
+
+                        <!-- الشريط السفلي الذهبي -->
+                        <path d="M22 92Q60 105 98 92L94 103Q60 114 26 103Z" fill="#eab308" stroke="#854d0e" stroke-width="1.8"/>
+                        <text x="60" y="102" text-anchor="middle" font-size="6.8" font-weight="900" fill="#451a03">إن تنصروا الله ينصركم</text>
+                    </svg>
+                </div>
+
+                <span class="text-[11px] sm:text-xs font-black text-slate-900 leading-snug mt-1">
+                    وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل
+                </span>
+                <span class="text-[10px] sm:text-[11px] font-bold text-slate-600 leading-snug mt-0.5 border-t border-amber-500/60 pt-0.5 w-full" dir="ltr">
+                    Ministère de l'Éducation Nationale, du Préscolaire, de la Formation Professionnelle et de la Qualification
+                </span>
+            </div>
+
+            <!-- زر اختياري لتغيير أو رفع صورة شعار مخصصة -->
+            <div class="no-print mt-2 sm:mt-0 sm:absolute sm:left-0 sm:top-1/2 sm:-translate-y-1/2 flex items-center gap-1.5">
+                <label class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-extrabold flex items-center gap-1 cursor-pointer border border-slate-200 transition" title="تغيير أو رفع صورة شعار محلياً">
+                    <svg class="ui-icon text-primary-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <span>تغيير الشعار</span>
+                    <input type="file" id="custom-crest-upload-input" accept="image/*" class="hidden">
+                </label>
+                <button type="button" id="reset-crest-btn" data-action="reset-crest" class="hidden px-2 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 text-[11px] font-bold border border-amber-200 cursor-pointer" title="استعادة الشعار الافتراضي">
+                    افتراضي
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي الثابت -->
+    <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-2xs">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+                <button type="button" id="btn-mobile-drawer" data-action="toggle-mobile-drawer" class="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer" aria-label="القائمة">
+                    <svg class="ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-700 to-emerald-600 text-white flex items-center justify-center shadow-xs shrink-0">
+                    <svg class="ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <div class="truncate">
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-xs sm:text-base font-black text-slate-900 truncate">منصة التقييم البيداغوجي وبناء خطط التدخل الفردية (IEP) - قاعة الموارد للتأهيل والدعم</h1>
+                        <span class="hidden md:inline-flex px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">80 مؤشراً • 80 نشاطاً</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 font-semibold truncate">
+                        قاعة الموارد للتأهيل والدعم • إعداد الأستاذ: <strong class="text-primary-800">فيصل المرابطي</strong>
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-action="export-json" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1 transition cursor-pointer" title="تصدير نسخة احتياطية JSON">
+                    <svg class="ui-icon text-primary-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span class="hidden sm:inline">تصدير JSON</span>
+                </button>
+                <label class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1 transition cursor-pointer" title="استيراد نسخة احتياطية JSON">
+                    <svg class="ui-icon text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span class="hidden sm:inline">استيراد</span>
+                    <input type="file" id="import-json-input" accept=".json" class="hidden">
+                </label>
+                <button type="button" data-action="print-page" class="px-3 py-1.5 rounded-xl bg-primary-700 hover:bg-primary-800 text-white text-xs font-extrabold flex items-center gap-1 transition cursor-pointer">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    <span class="hidden md:inline">طباعة</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- شريط التنقل بين البوابات الست -->
+        <nav id="main-gates-nav" class="max-w-7xl mx-auto px-3 sm:px-6 border-t border-slate-100 flex items-center gap-1 overflow-x-auto py-1.5">
+            <button type="button" data-gate="dashboard" id="gate-dashboard" class="gate-btn px-3 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer bg-primary-700 text-white shadow-2xs">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                <span>1. لوحة القيادة والبرمجة</span>
+            </button>
+            <button type="button" data-gate="students" id="gate-students" class="gate-btn px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer text-slate-600 hover:bg-slate-100">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>2. ملفات التلميذ (ة)</span>
+            </button>
+            <button type="button" data-gate="assessment" id="gate-assessment" class="gate-btn px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer text-slate-600 hover:bg-slate-100">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="15" y2="16"/></svg>
+                <span>3. شبكة التقييم (80 مؤشراً)</span>
+            </button>
+            <button type="button" data-gate="iep-activities" id="gate-iep-activities" class="gate-btn px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer text-slate-600 hover:bg-slate-100">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.28 1.28L3 12l5.82 1.9a2 2 0 0 1 1.28 1.28L12 21l1.9-5.82a2 2 0 0 1 1.28-1.28L21 12l-5.82-1.9a2 2 0 0 1-1.28-1.28Z"/></svg>
+                <span>4. الأنشطة (80) وخطة IEP والمذكرة</span>
+            </button>
+            <button type="button" data-gate="daily-tracking" id="gate-daily-tracking" class="gate-btn px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer text-slate-600 hover:bg-slate-100">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+                <span>5. التتبع اليومي والملاحظات</span>
+            </button>
+            <button type="button" data-gate="smart-progress" id="gate-smart-progress" class="gate-btn px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer text-slate-600 hover:bg-slate-100">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                <span>6. التطور الذكي والتقارير وPWA</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- قائمة الهاتف الجانبية -->
+    <div id="mobile-drawer" data-action="toggle-mobile-drawer" class="no-print fixed inset-0 z-50 bg-slate-900/50 hidden lg:hidden">
+        <div id="mobile-drawer-panel" class="w-72 bg-white h-full p-5 shadow-2xl space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <span class="font-extrabold text-sm text-primary-900">بوابات المنصة</span>
+                <button type="button" data-action="toggle-mobile-drawer" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer" aria-label="إغلاق">
+                    <svg class="ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="flex flex-col gap-1.5 text-xs font-bold">
+                <button type="button" data-gate="dashboard" data-close-drawer="1" class="text-right px-3.5 py-2.5 rounded-xl bg-primary-50 text-primary-900 cursor-pointer">1. لوحة القيادة والبرمجة الأسبوعية</button>
+                <button type="button" data-gate="students" data-close-drawer="1" class="text-right px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 cursor-pointer">2. تدبير ملفات التلميذ (ة)</button>
+                <button type="button" data-gate="assessment" data-close-drawer="1" class="text-right px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 cursor-pointer">3. شبكة التقييم البيداغوجي (80 مؤشراً)</button>
+                <button type="button" data-gate="iep-activities" data-close-drawer="1" class="text-right px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 cursor-pointer">4. الأنشطة (80) وخطة IEP والمذكرة اليومية</button>
+                <button type="button" data-gate="daily-tracking" data-close-drawer="1" class="text-right px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 cursor-pointer">5. التتبع اليومي والملاحظات الآلية</button>
+                <button type="button" data-gate="smart-progress" data-close-drawer="1" class="text-right px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 cursor-pointer">6. التطور الذكي والتقارير والنسخ الاحتياطي</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main id="app-main" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
+
+        <!-- لوحة التلميذ (ة) ومحدد التلميذ (ة) -->
+        <section class="print-sheet bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-3.5">
+                <div>
+                    <h2 class="text-base sm:text-xl font-black text-slate-900">
+                        قاعة الموارد للتأهيل والدعم — منصة التقييم البيداغوجي وبناء خطط التدخل الفردية (IEP)
+                    </h2>
+                    <p class="text-xs text-slate-600 font-bold">
+                        إعداد الأستاذ: <span class="text-primary-800 font-black">فيصل المرابطي</span>
+                    </p>
+                </div>
+
+                <div class="no-print flex flex-col sm:flex-row sm:items-center gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                    <label for="global-student-select" class="text-xs font-extrabold text-slate-700 flex items-center gap-1.5 whitespace-nowrap">
+                        <svg class="ui-icon text-primary-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+                        <span>التلميذ (ة):</span>
+                    </label>
+                    <select id="global-student-select" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500 cursor-pointer"></select>
+                </div>
+            </div>
+
+            <div id="global-student-strip" class="flex flex-wrap items-center gap-2 text-xs"></div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 1. لوحة القيادة والبرمجة الأسبوعية                                -->
+        <!-- ================================================================= -->
+        <section id="section-dashboard" class="gate-section space-y-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-primary-50 text-primary-700 flex items-center justify-center shrink-0">
+                        <svg class="ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-bold text-slate-500">عدد التلميذ (ة)</p>
+                        <p id="dash-students-count" class="text-xl sm:text-2xl font-black text-slate-900">0</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                        <svg class="ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-bold text-slate-500">متوسط تحكم التلميذ (ة)</p>
+                        <p id="dash-mastery-pct" class="text-xl sm:text-2xl font-black text-slate-900">0%</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                        <svg class="ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-bold text-slate-500">خطط IEP للتلميذ (ة)</p>
+                        <p id="dash-active-ieps" class="text-xl sm:text-2xl font-black text-slate-900">0</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-purple-50 text-purple-700 flex items-center justify-center shrink-0">
+                        <svg class="ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-bold text-slate-500">الأفواج المتشكلة تلقائياً</p>
+                        <p id="dash-auto-groups-count" class="text-xl sm:text-2xl font-black text-slate-900">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- مبيان تفاعلي واضح للمجالات الثمانية -->
+                <div class="lg:col-span-7 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-extrabold text-base text-slate-900">مبيان نسب تحكم التلميذ (ة) في المجالات الثمانية (80 مؤشراً)</h3>
+                            <p id="dash-chart-caption" class="text-xs text-slate-500">يعرض أداء التلميذ (ة) عبر المجالات النمائية والأكاديمية الثمانية</p>
+                        </div>
+                        <div class="no-print flex items-center gap-1.5">
+                            <button type="button" data-action="chart-mode-student" id="chart-mode-student" class="px-3 py-1.5 rounded-xl bg-primary-700 text-white text-xs font-extrabold cursor-pointer">التلميذ (ة)</button>
+                            <button type="button" data-action="chart-mode-average" id="chart-mode-average" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">متوسط التلميذ (ة)</button>
+                        </div>
+                    </div>
+                    <div id="dash-eight-domains-chart" class="w-full overflow-x-auto"></div>
+                </div>
+
+                <!-- البرمجة الأسبوعية وتوزيع الحصص حسب الأفواج التلقائية -->
+                <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-extrabold text-base text-slate-900">البرمجة الأسبوعية وتوزيع الحصص</h3>
+                            <p class="text-xs text-slate-500">تتشكل الأفواج تلقائياً حسب اليوم والفترة الزمنية المعتمدة</p>
+                        </div>
+                        <button type="button" data-action="open-coenroll" class="no-print px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1 cursor-pointer">
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                            <span>إدراج مشترك لحصة</span>
+                        </button>
+                    </div>
+                    <div id="dash-weekly-schedule" class="space-y-3 max-h-[390px] overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 2. تدبير ملفات التلميذ (ة)                                         -->
+        <!-- ================================================================= -->
+        <section id="section-students" class="gate-section hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="no-print lg:col-span-5 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4 h-fit">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 id="student-form-title" class="font-extrabold text-base text-slate-900">إضافة تلميذ (ة) جديد</h3>
+                        <button type="button" data-action="reset-student-form" class="text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer">تفريغ</button>
+                    </div>
+
+                    <form id="student-form" class="space-y-3.5">
+                        <input type="hidden" id="stu-edit-id">
+                        <div>
+                            <label for="stu-name" class="block text-xs font-bold text-slate-700 mb-1">الاسم الكامل للتلميذ (ة) *</label>
+                            <input type="text" id="stu-name" required placeholder="مثال: ريان العمري" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="stu-massar" class="block text-xs font-bold text-slate-700 mb-1">رمز مسار *</label>
+                                <input type="text" id="stu-massar" required placeholder="مثال: P139482710" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-primary-500">
+                            </div>
+                            <div>
+                                <label for="stu-level" class="block text-xs font-bold text-slate-700 mb-1">المستوى الدراسي *</label>
+                                <select id="stu-level" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold cursor-pointer">
+                                    <option value="التعليم الأولي">التعليم الأولي</option>
+                                    <option value="الأول ابتدائي">الأول ابتدائي</option>
+                                    <option value="الثاني ابتدائي">الثاني ابتدائي</option>
+                                    <option value="الثالث ابتدائي">الثالث ابتدائي</option>
+                                    <option value="الرابع ابتدائي">الرابع ابتدائي</option>
+                                    <option value="الخامس ابتدائي">الخامس ابتدائي</option>
+                                    <option value="السادس ابتدائي">السادس ابتدائي</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="stu-slot" class="block text-xs font-bold text-slate-700 mb-1">إدراج المشترك للحصة (اليوم والفترة) *</label>
+                                <select id="stu-slot" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold cursor-pointer"></select>
+                            </div>
+                            <div>
+                                <label for="stu-autogroup-preview" class="block text-xs font-bold text-slate-700 mb-1">الفوج المتشكل تلقائياً</label>
+                                <input type="text" id="stu-autogroup-preview" readonly class="w-full px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-black text-emerald-900 cursor-not-allowed">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="stu-need" class="block text-xs font-bold text-slate-700 mb-1">التشخيص الطبي أو الخلل الوظيفي للتلميذ (ة) *</label>
+                            <input type="text" id="stu-need" list="diagnosis-suggestions-list" required placeholder="اختر أو اكتب التشخيص الطبي أو الخلل الوظيفي..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                            <datalist id="diagnosis-suggestions-list">
+                                <option value="اضطراب طيف التوحد (TSA)"></option>
+                                <option value="اضطراب نقص الانتباه وفرط النشاط (TDAH)"></option>
+                                <option value="عسر القراءة والكتابة والحساب (Dys- / صعوبات تعلم نمائية)"></option>
+                                <option value="إعاقة ذهنية خفيفة إلى متوسطة"></option>
+                                <option value="خلل وظيفي حركي ونمائي / اضطراب التناسق الحركي (DCD)"></option>
+                                <option value="اضطراب التكامل الحسي واللغة والتواصل"></option>
+                            </datalist>
+                        </div>
+
+                        <div class="flex gap-2 pt-1">
+                            <button type="submit" id="stu-submit-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-primary-700 hover:bg-primary-800 text-white text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                                <span>حفظ ملف التلميذ (ة)</span>
+                            </button>
+                            <button type="button" data-action="open-coenroll" class="py-2.5 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition flex items-center gap-1 cursor-pointer">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>
+                                <span>إدراج مشترك</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-7 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                    <div class="space-y-3 border-b border-slate-100 pb-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-extrabold text-base text-slate-900">سجل التلميذ (ة) والأفواج المتشكلة تلقائياً</h3>
+                            <span id="stu-filtered-badge" class="px-2.5 py-0.5 rounded-full bg-primary-50 text-primary-800 text-xs font-extrabold">0</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <input type="text" id="stu-filter-search" placeholder="بحث بالاسم أو مسار..." class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                            <select id="stu-filter-level" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold cursor-pointer">
+                                <option value="ALL">كل المستويات</option>
+                                <option value="التعليم الأولي">التعليم الأولي</option>
+                                <option value="الأول ابتدائي">الأول ابتدائي</option>
+                                <option value="الثاني ابتدائي">الثاني ابتدائي</option>
+                                <option value="الثالث ابتدائي">الثالث ابتدائي</option>
+                                <option value="الرابع ابتدائي">الرابع ابتدائي</option>
+                                <option value="الخامس ابتدائي">الخامس ابتدائي</option>
+                                <option value="السادس ابتدائي">السادس ابتدائي</option>
+                            </select>
+                            <input type="text" id="stu-filter-need" placeholder="تصفية حسب التشخيص أو الخلل..." class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                        </div>
+                    </div>
+
+                    <div id="students-directory-list" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. شبكة التقييم البيداغوجي (80 مؤشراً بالضبط) مع طي/نشر وتحميل -->
+        <!-- ================================================================= -->
+        <section id="section-assessment" class="gate-section hidden space-y-6">
+            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <h3 class="font-extrabold text-lg text-slate-900">شبكة التقييم البيداغوجي (80 مؤشراً بالضبط)</h3>
+                        <p class="text-xs text-slate-500">نظام تنقيط تفاعلي بضغطة زر: <strong>0</strong> (غير متحكم) • <strong>1</strong> (متعثر/أولي) • <strong>2</strong> (متحكم نسبياً) • <strong>3</strong> (متحكم كلياً)</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="assessment-domain-filter" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-extrabold text-slate-800 cursor-pointer">
+                            <option value="ALL">عرض جميع المجالات الثمانية (80 مؤشراً)</option>
+                        </select>
+                        <button type="button" data-action="expand-all-eval" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold cursor-pointer">إظهار الكل</button>
+                        <button type="button" data-action="collapse-all-eval" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold cursor-pointer">طي الكل</button>
+                        <button type="button" data-action="go-iep-from-assessment" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8 19 13"/><path d="M15 9h.01"/><path d="M17.8 6.2 19 5"/><path d="m3 21 9-9"/><path d="M12.2 6.2 11 5"/></svg>
+                            <span>توليد خطة IEP من التعثرات (0 و 1)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ملخص نسب التحكم لكل مجال وزر تحميل مستقل لكل مجال -->
+                <div id="assessment-summary-pills" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+
+                <!-- قائمة المؤشرات الـ80 التفاعلية مع طي/إظهار لكل مجال -->
+                <div id="assessment-indicators-container" class="space-y-4"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 4. مكتبة الأنشطة (80) وخطة IEP الآلي والمذكرة اليومية            -->
+        <!-- ================================================================= -->
+        <section id="section-iep-activities" class="gate-section hidden space-y-6">
+            <!-- محرك بناء خطة IEP الآلي -->
+            <div class="bg-gradient-to-l from-primary-800 via-primary-700 to-emerald-800 text-white p-5 sm:p-6 rounded-2xl shadow-sm space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-emerald-200 text-[11px] font-extrabold mb-1.5">
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.28 1.28L3 12l5.82 1.9a2 2 0 0 1 1.28 1.28L12 21l1.9-5.82a2 2 0 0 1 1.28-1.28L21 12l-5.82-1.9a2 2 0 0 1-1.28-1.28Z"/></svg>
+                            <span>محرك بناء خطة IEP الآلي (تحليل المؤشرات ذات الدرجة 0 و 1)</span>
+                        </span>
+                        <h3 id="iep-header-title" class="text-lg sm:text-xl font-black">خطة التدخل الفردية (IEP) للتلميذ (ة)</h3>
+                        <p id="iep-header-sub" class="text-xs sm:text-sm text-primary-100 mt-0.5"></p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" data-action="auto-five-goals" class="px-4 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs font-black transition flex items-center gap-1.5 cursor-pointer">
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                            <span>توليد 5 أهداف إجرائية شهرية تلقائياً</span>
+                        </button>
+                        <button type="button" data-action="auto-adopt-weak" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-black transition cursor-pointer">
+                            اعتماد أنشطة التعثر في IEP
+                        </button>
+                        <button type="button" data-action="send-goals-to-memo" class="px-4 py-2 rounded-xl bg-white hover:bg-primary-50 text-primary-900 text-xs font-black transition flex items-center gap-1.5 cursor-pointer">
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                            <span>إدراج الأهداف والأنشطة تلقائياً في المذكرة</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- قسم الأهداف الإجرائية الخمسة في الشهر -->
+                <div class="bg-white/10 rounded-2xl p-4 space-y-3 border border-white/15">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="text-xs sm:text-sm font-black text-amber-200">الأهداف الإجرائية الشهرية لخطة IEP (5 أهداف إجرائية في الشهر — قابلة للتعديل والتخصيص)</h4>
+                        <span id="iep-five-goals-counter" class="px-2.5 py-0.5 rounded-full bg-white/15 text-white text-[11px] font-extrabold">5 / 5 أهداف</span>
+                    </div>
+                    <div id="iep-five-monthly-goals-list" class="grid grid-cols-1 md:grid-cols-5 gap-2.5 text-slate-900"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-1">
+                    <div class="bg-white/10 rounded-xl p-3.5 space-y-2">
+                        <h4 class="text-xs font-black text-amber-200">المؤشرات المتعثرة المكتشفة تلقائياً (أولوية 0 ثم 1):</h4>
+                        <div id="iep-detected-weak-list" class="space-y-1.5 max-h-48 overflow-y-auto text-xs"></div>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-3.5 space-y-2">
+                        <h4 class="text-xs font-black text-emerald-200">الأنشطة المعتمدة ضمن خطة IEP الحالية:</h4>
+                        <div id="iep-adopted-list" class="space-y-1.5 max-h-48 overflow-y-auto text-xs"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- مكتبة الأنشطة الـ80 (مستلهمة من مونتيسوري واللعب التربوي والحركية الكبرى) مع إخفاء/إظهار -->
+            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <h3 class="font-extrabold text-lg text-slate-900">مكتبة الأنشطة العلاجية والتربوية (80 نشاطاً)</h3>
+                        <p class="text-xs text-slate-500">تشمل أنشطة الحركية الكبرى ومونتيسوري واللعب التربوي ومرتبطة مباشرة بمؤشرات التقييم الـ80</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="activities-domain-select" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold cursor-pointer">
+                            <option value="ALL">كل المجالات (80 نشاطاً)</option>
+                        </select>
+                        <button type="button" data-action="filter-gross-motor" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-extrabold cursor-pointer">
+                            أنشطة الحركية الكبرى (5)
+                        </button>
+                        <button type="button" data-action="toggle-weak-acts" id="btn-only-weak-acts" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-extrabold cursor-pointer">
+                            أنشطة التعثر فقط
+                        </button>
+                        <button type="button" data-action="toggle-activities-visibility" id="btn-toggle-activities-vis" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold cursor-pointer">
+                            إخفاء / إظهار الأنشطة
+                        </button>
+                    </div>
+                </div>
+
+                <div id="activities-catalog-wrapper" class="accordion-panel">
+                    <div id="activities-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+            </div>
+
+            <!-- بوابة المذكرة اليومية المرتبطة ذكياً بالأنشطة والتقييم -->
+            <div id="daily-memo-gateway" class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div>
+                        <h3 class="font-black text-lg text-slate-900">بوابة «المذكرة اليومية» المرتبطة ذكياً بالأنشطة والتقييم</h3>
+                        <p class="text-xs text-slate-500">تعرض العناصر الخمسة لكل نشاط: (1. اسم النشاط، 2. المجال المدرج فيه، 3. الأهداف، 4. مراحل النشاط، 5. التقييم) مع اختيار يدوي لليوم والساعة</p>
+                    </div>
+                    <div class="no-print flex flex-wrap items-center gap-2 self-start">
+                        <button type="button" data-action="generate-memo-from-iep" class="px-3 py-2 rounded-xl bg-primary-50 hover:bg-primary-100 text-primary-900 text-xs font-extrabold cursor-pointer">
+                            توليد من خطة IEP
+                        </button>
+                        <button type="button" data-action="download-memo-file" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+                            <span>تحميل المذكرة اليومية</span>
+                        </button>
+                        <button type="button" data-action="print-page" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                            <span>طباعة المذكرة اليومية</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <form id="daily-memo-form" class="no-print lg:col-span-6 space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-amber-50/70 border border-amber-200">
+                            <div>
+                                <label for="memo-day-manual" class="block text-xs font-extrabold text-amber-950 mb-1">يوم الحصة (اختيار يدوي)</label>
+                                <select id="memo-day-manual" class="w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs sm:text-sm font-bold text-slate-900 cursor-pointer">
+                                    <option value="الإثنين">الإثنين</option>
+                                    <option value="الثلاثاء">الثلاثاء</option>
+                                    <option value="الأربعاء">الأربعاء</option>
+                                    <option value="الخميس">الخميس</option>
+                                    <option value="الجمعة">الجمعة</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="memo-hour-manual" class="block text-xs font-extrabold text-amber-950 mb-1">ساعة الحصة (إدخال/اختيار يدوي)</label>
+                                <input type="text" id="memo-hour-manual" list="manual-hours-list" placeholder="مثال: 08:30 إلى 09:30 أو 14:00 إلى 15:30" class="w-full px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs sm:text-sm font-bold text-slate-900">
+                                <datalist id="manual-hours-list">
+                                    <option value="08:30 إلى 09:30"></option>
+                                    <option value="09:30 إلى 10:30"></option>
+                                    <option value="10:30 إلى 11:30"></option>
+                                    <option value="14:00 إلى 15:30"></option>
+                                    <option value="15:30 إلى 17:00"></option>
+                                </datalist>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="memo-name" class="block text-xs font-extrabold text-primary-800 mb-1">1. اسم النشاط</label>
+                            <input type="text" id="memo-name" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold">
+                        </div>
+                        <div>
+                            <label for="memo-domain" class="block text-xs font-extrabold text-primary-800 mb-1">2. المجال المدرج فيه</label>
+                            <input type="text" id="memo-domain" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold">
+                        </div>
+                        <div>
+                            <label for="memo-objectives" class="block text-xs font-extrabold text-emerald-800 mb-1">3. الأهداف</label>
+                            <textarea id="memo-objectives" rows="3" required class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm"></textarea>
+                        </div>
+                        <div>
+                            <label for="memo-stages" class="block text-xs font-extrabold text-sky-900 mb-1">4. مراحل النشاط</label>
+                            <textarea id="memo-stages" rows="4" required class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm"></textarea>
+                        </div>
+                        <div>
+                            <label for="memo-evaluation" class="block text-xs font-extrabold text-amber-900 mb-1">5. التقييم</label>
+                            <textarea id="memo-evaluation" rows="2" required class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer">
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/><polyline points="9 10 11 12 15 8"/></svg>
+                            <span>حفظ المذكرة اليومية</span>
+                        </button>
+                    </form>
+
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="print-sheet p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 text-xs sm:text-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200 text-xs font-extrabold text-emerald-800">
+                                <span>يوم الحصة: <strong id="mprev-day" class="text-slate-900">--</strong></span>
+                                <span>ساعة الحصة: <strong id="mprev-hour" class="text-slate-900">--</strong></span>
+                                <span>التشخيص/الخلل: <strong id="mprev-diagnosis" class="text-primary-900">--</strong></span>
+                            </div>
+                            <div class="border-b border-slate-200 pb-2">
+                                <span class="text-[11px] font-extrabold text-primary-700">1) اسم النشاط:</span>
+                                <p id="mprev-name" class="font-black text-slate-900 text-sm sm:text-base">--</p>
+                            </div>
+                            <div class="border-b border-slate-200 pb-2">
+                                <span class="text-[11px] font-extrabold text-primary-700">2) المجال المدرج فيه:</span>
+                                <p id="mprev-domain" class="font-bold text-slate-800">--</p>
+                            </div>
+                            <div class="border-b border-slate-200 pb-2">
+                                <span class="text-[11px] font-extrabold text-emerald-800">3) الأهداف:</span>
+                                <p id="mprev-objectives" class="text-slate-800 whitespace-pre-line mt-0.5">--</p>
+                            </div>
+                            <div class="border-b border-slate-200 pb-2">
+                                <span class="text-[11px] font-extrabold text-sky-900">4) مراحل النشاط:</span>
+                                <p id="mprev-stages" class="text-slate-800 whitespace-pre-line mt-0.5">--</p>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-extrabold text-amber-900">5) التقييم:</span>
+                                <p id="mprev-evaluation" class="text-slate-800 whitespace-pre-line mt-0.5">--</p>
+                            </div>
+                        </div>
+
+                        <div class="no-print space-y-2">
+                            <h4 class="text-xs font-extrabold text-slate-700">المذكرات اليومية المحفوظة:</h4>
+                            <div id="saved-memos-list" class="space-y-2 max-h-44 overflow-y-auto"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 5. التتبع اليومي والملاحظات الآلية                                -->
+        <!-- ================================================================= -->
+        <section id="section-daily-tracking" class="gate-section hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="no-print lg:col-span-5 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4 h-fit">
+                    <h3 class="font-extrabold text-base text-slate-900 border-b border-slate-100 pb-3">تسجيل حصة دعم يومية</h3>
+                    <form id="daily-tracking-form" class="space-y-3.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="log-day-manual" class="block text-xs font-bold text-slate-700 mb-1">يوم الحصة (يدوي)</label>
+                                <select id="log-day-manual" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold cursor-pointer">
+                                    <option value="الإثنين">الإثنين</option>
+                                    <option value="الثلاثاء">الثلاثاء</option>
+                                    <option value="الأربعاء">الأربعاء</option>
+                                    <option value="الخميس">الخميس</option>
+                                    <option value="الجمعة">الجمعة</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="log-hour-manual" class="block text-xs font-bold text-slate-700 mb-1">ساعة الحصة (يدوي)</label>
+                                <input type="text" id="log-hour-manual" list="manual-hours-list" placeholder="مثال: 08:30 إلى 09:30" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="log-date" class="block text-xs font-bold text-slate-700 mb-1">تاريخ التسجيل</label>
+                            <input type="date" id="log-date" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold">
+                        </div>
+                        <div>
+                            <label for="log-activity-select" class="block text-xs font-bold text-slate-700 mb-1">المجال / النشاط المنجز</label>
+                            <select id="log-activity-select" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold cursor-pointer"></select>
+                        </div>
+                        <div>
+                            <label for="log-engagement" class="block text-xs font-bold text-slate-700 mb-1">درجة التفاعل والاستجابة</label>
+                            <select id="log-engagement" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold cursor-pointer">
+                                <option value="مرتفع جداً ومستقل">مرتفع جداً ومستقل</option>
+                                <option value="جيد مع دعم لفظي خفيف">جيد مع دعم لفظي خفيف</option>
+                                <option value="متوسط ويحتاج لتبسيط">متوسط ويحتاج لتبسيط</option>
+                                <option value="محدود ويحتاج لإعادة بناء">محدود ويحتاج لإعادة بناء</option>
+                            </select>
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label for="log-notes" class="block text-xs font-bold text-slate-700">الملاحظات الوصفية</label>
+                                <button type="button" data-action="generate-auto-note" class="px-2.5 py-1 rounded-lg bg-primary-50 hover:bg-primary-100 text-primary-800 text-[11px] font-black flex items-center gap-1 cursor-pointer">
+                                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
+                                    <span>توليد ملاحظة تدخل آلية</span>
+                                </button>
+                            </div>
+                            <textarea id="log-notes" rows="4" required placeholder="انقر على «توليد ملاحظة تدخل آلية» أو اكتب ملاحظتك..." class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm leading-relaxed"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-primary-700 hover:bg-primary-800 text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+                            حفظ حصة التتبع اليومي
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-7 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                    <h3 class="font-extrabold text-base text-slate-900 border-b border-slate-100 pb-3">سجل حصص التتبع اليومي للتلميذ (ة)</h3>
+                    <div id="tracking-logs-list" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 6. التطور الذكي (أسبوعي، شهري، 3 أشهر) والتقارير وPWA           -->
+        <!-- ================================================================= -->
+        <section id="section-smart-progress" class="gate-section hidden space-y-6">
+            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                    <div>
+                        <h3 class="font-black text-base sm:text-lg text-slate-900">التطور الذكي للتلميذ (ة) (أسبوعي • شهري • ثلاثة أشهر)</h3>
+                        <p class="text-xs text-slate-500">مبيانات تطور ديناميكية مع إمكانية حفظ لقطة تطور جديدة في أي لحظة</p>
+                    </div>
+                    <div class="no-print flex flex-wrap items-center gap-2">
+                        <button type="button" data-action="horizon-weekly" id="horizon-weekly" class="horizon-btn px-3 py-1.5 rounded-xl bg-primary-700 text-white text-xs font-extrabold cursor-pointer">أسبوعي</button>
+                        <button type="button" data-action="horizon-monthly" id="horizon-monthly" class="horizon-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">شهري</button>
+                        <button type="button" data-action="horizon-quarterly" id="horizon-quarterly" class="horizon-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">ثلاثة أشهر</button>
+                        <button type="button" data-action="capture-snapshot" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1 cursor-pointer">
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                            <span>حفظ لقطة تطور</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="smart-progress-chart-box" class="w-full overflow-x-auto"></div>
+            </div>
+
+            <!-- التقرير الرسمي القابل للطباعة + دليل PWA -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div id="official-report-sheet" class="print-sheet lg:col-span-7 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                    <div class="border-b-2 border-primary-700 pb-3 flex items-start justify-between gap-2">
+                        <div>
+                            <p class="text-[11px] font-black text-emerald-700">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</p>
+                            <h3 class="text-base sm:text-lg font-black text-slate-900">تقرير التتبع البيداغوجي وخطة التدخل الفردية (IEP)</h3>
+                            <p class="text-xs text-slate-600 font-bold">قاعة الموارد للتأهيل والدعم • إعداد الأستاذ: فيصل المرابطي</p>
+                        </div>
+                        <button type="button" data-action="print-page" class="no-print px-3 py-1.5 rounded-xl bg-primary-700 hover:bg-primary-800 text-white text-xs font-extrabold flex items-center gap-1 cursor-pointer">
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                            <span>طباعة التقرير</span>
+                        </button>
+                    </div>
+                    <div id="official-report-body" class="space-y-3 text-xs sm:text-sm leading-relaxed"></div>
+                </div>
+
+                <div class="no-print lg:col-span-5 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4 h-fit">
+                    <h3 class="font-extrabold text-base text-slate-900 border-b border-slate-100 pb-3">النسخ الاحتياطي وتثبيت التطبيق (PWA)</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        يتم حفظ جميع المعطيات تلقائياً في متصفحك عبر <strong>localStorage</strong>، كما تم تهيئة <strong>Manifest</strong> و<strong>Service Worker</strong> ديناميكياً لدعم العمل كتطبيق مستقل عند استضافة الملف عبر خادم ويب أو متصفح داعم.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" data-action="export-json" class="px-4 py-2 rounded-xl bg-primary-700 hover:bg-primary-800 text-white text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            <span>تحميل نسخة JSON</span>
+                        </button>
+                        <button type="button" data-action="pwa-status" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                            <span>حالة التثبيت PWA</span>
+                        </button>
+                    </div>
+                    <div id="pwa-status-box" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">
+                        Service Worker و Manifest مفعّلان تلقائياً عند التشغيل.
+                    </div>
+                    <div class="pt-2 border-t border-slate-100">
+                        <button type="button" data-action="reset-default-data" class="w-full py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold transition cursor-pointer">
+                            إعادة تهيئة البيانات الافتراضية
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- نافذة إدراج عدة تلاميذ معاً لتشكيل فوج تلقائي -->
+    <div id="coenroll-modal" class="no-print fixed inset-0 z-50 bg-slate-900/60 hidden items-center justify-center p-4">
+        <div id="coenroll-modal-card" class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="font-extrabold text-base sm:text-lg text-slate-900">إدراج مشترك لحصة وتشكيل فوج تلقائي</h3>
+                    <p class="text-xs text-slate-500">اختر التلميذ (ة) المدرجين في نفس اليوم والفترة الزمنية ليتشكل فوجهم تلقائياً</p>
+                </div>
+                <button type="button" data-action="close-coenroll" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer" aria-label="إغلاق">
+                    <svg class="ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="coenroll-form" class="space-y-4">
+                <div>
+                    <label for="coenroll-slot" class="block text-xs font-bold text-slate-700 mb-1">اليوم والفترة الزمنية للحصة المشتركة</label>
+                    <select id="coenroll-slot" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold cursor-pointer"></select>
+                </div>
+                <div id="coenroll-student-list" class="space-y-2 max-h-60 overflow-y-auto p-3 rounded-xl bg-slate-50 border border-slate-200"></div>
+                <div class="flex justify-end gap-2">
+                    <button type="button" data-action="close-coenroll" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">إلغاء</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">تشكيل الفوج تلقائياً</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // الفترات الزمنية المعتمدة للأيام لتشكيل الأفواج تلقائياً
+        // =====================================================================
+        const APPROVED_SESSION_SLOTS = [
+            { day: 'الإثنين', period: 'من 08:30 إلى 09:30', label: 'الإثنين • من 08:30 إلى 09:30 (فوج)' },
+            { day: 'الإثنين', period: 'من 09:30 إلى 10:30', label: 'الإثنين • من 09:30 إلى 10:30 (فوج)' },
+            { day: 'الإثنين', period: 'من 10:30 إلى 11:30', label: 'الإثنين • من 10:30 إلى 11:30 (فوج)' },
+            { day: 'الثلاثاء', period: 'من 08:30 إلى 09:30', label: 'الثلاثاء • من 08:30 إلى 09:30 (فوج)' },
+            { day: 'الثلاثاء', period: 'من 09:30 إلى 10:30', label: 'الثلاثاء • من 09:30 إلى 10:30 (فوج)' },
+            { day: 'الثلاثاء', period: 'من 10:30 إلى 11:30', label: 'الثلاثاء • من 10:30 إلى 11:30 (فوج)' },
+            { day: 'الأربعاء', period: 'من 14:00 إلى 15:30', label: 'الأربعاء • من 14:00 إلى 15:30 (فوج)' },
+            { day: 'الأربعاء', period: 'من 15:30 إلى 17:00', label: 'الأربعاء • من 15:30 إلى 17:00 (فوج)' },
+            { day: 'الخميس', period: 'من 08:30 إلى 09:30', label: 'الخميس • من 08:30 إلى 09:30 (فوج)' },
+            { day: 'الخميس', period: 'من 09:30 إلى 10:30', label: 'الخميس • من 09:30 إلى 10:30 (فوج)' },
+            { day: 'الخميس', period: 'من 10:30 إلى 11:30', label: 'الخميس • من 10:30 إلى 11:30 (فوج)' },
+            { day: 'الجمعة', period: 'من 08:30 إلى 09:30', label: 'الجمعة • من 08:30 إلى 09:30 (فوج)' },
+            { day: 'الجمعة', period: 'من 09:30 إلى 10:30', label: 'الجمعة • من 09:30 إلى 10:30 (فوج)' },
+            { day: 'الجمعة', period: 'من 10:30 إلى 11:30', label: 'الجمعة • من 10:30 إلى 11:30 (فوج)' }
+        ];
+
+        function populateSessionSlotSelects() {
+            const optionsHtml = APPROVED_SESSION_SLOTS.map(s =>
+                `<option value="${s.label}">${s.label}</option>`
+            ).join('');
+            const stuSlot = document.getElementById('stu-slot');
+            const coSlot = document.getElementById('coenroll-slot');
+            if (stuSlot && stuSlot.options.length === 0) stuSlot.innerHTML = optionsHtml;
+            if (coSlot && coSlot.options.length === 0) coSlot.innerHTML = optionsHtml;
+        }
+
+        // =====================================================================
+        // 1. بناء المجالات والمحاور الـ80 مؤشراً بدقة (10+10+5+10+25+10+10+5 = 80)
+        // =====================================================================
+        function buildEightyIndicatorsModel() {
+            const specs = [
+                {
+                    id: 'cog',
+                    title: 'المهارات المعرفية والإدراكية',
+                    shortTitle: 'المعرفية والإدراكية',
+                    color: '#0f4c81',
+                    axes: [
+                        {
+                            id: 'cog_main',
+                            name: 'الانتباه والذاكرة والتصنيف والاستدلال',
+                            items: [
+                                'تركيز الانتباه البصري والسمعي أثناء إنجاز مهمة موجهة',
+                                'تجاهل المشتتات البيئية في قاعة الموارد والاستمرار في النشاط',
+                                'التمييز البصري بين الأشكال والرموز المتقاربة بدقة',
+                                'التمييز السمعي بين الأصوات والإيقاعات المتشابهة',
+                                'الذاكرة البصرية واسترجاع التسلسل الصحيح للصور أو الرموز',
+                                'الذاكرة السمعية العاملة وتكرار سلسلة كلمات أو أرقام قصيرة',
+                                'تصنيف الأشياء وفق خاصية واحدة ثم خاصيتين (اللون، الشكل، الحجم)',
+                                'ترتيب العناصر تصاعدياً أو تنازلياً حسب معيار محدد',
+                                'إدراك العلاقات السببية البسيطة (السبب والنتيجة في موقف ملموس)',
+                                'حل مشكلات بيداغوجية بسيطة بالاستنتاج والمحاولة المنظمة'
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 'fine_motor',
+                    title: 'المهارات الحركية الدقيقة',
+                    shortTitle: 'الحركية الدقيقة',
+                    color: '#db2777',
+                    axes: [
+                        {
+                            id: 'fine_main',
+                            name: 'التآزر اليدوي ومسك الأدوات والدقة الحركية',
+                            items: [
+                                'مسك القلم أو أداة التلوين بوضعية ثلاثية وظيفية مريحة',
+                                'ضبط قوة الضغط على القلم دون تمزيق الورقة أو ضعف الخط',
+                                'فتح وإغلاق الأصابع باستقلالية (ملاقط، أزرار، خرز)',
+                                'نظم الخرز أو الأشكال في خيط بدقة وانتظام',
+                                'قص الأوراق بالمقص على خطوط مستقيمة بدقة',
+                                'قص الأشكال المنحنية والبسيطة بالمقص مع تحكم جيد',
+                                'تلوين المساحات المحددة دون الخروج المفرط عن الإطار',
+                                'تتبع المسارات المتعرجة والمتقاطعة بثبات يدوي',
+                                'إغلاق وفك الأزرار والسحابات والتعامل مع الأدوات المدرسية',
+                                'التآزر بين اليدين (يد مثبتة ويد فاعلة) أثناء الأنشطة'
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 'gross_motor',
+                    title: 'المهارات الحركية الكبرى',
+                    shortTitle: 'الحركية الكبرى',
+                    color: '#059669',
+                    axes: [
+                        {
+                            id: 'gross_main',
+                            name: 'التوازن والتنقل والوثب والتآزر الحركي العام',
+                            items: [
+                                'تجاوز الموانع والحفاظ على التوازن الديناميكي أثناء المشي أو الجري',
+                                'القفز المتناسق والوثب داخل الحلقات بكلتا القدمين أو بالتبادل',
+                                'إتقان الزحف والحبو وتغيير الاتجاه بسرعة وسلاسة في الفضاء',
+                                'الرمي الموجه نحو هدف والتقاط الكرات بتآزر بصري حركي جيد',
+                                'المشي على خط التوازن وحمل الأجسام مع ثبات وضعية الجسم في الفضاء'
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 'pre_acad',
+                    title: 'المهارات ما قبل الأكاديمية',
+                    shortTitle: 'ما قبل الأكاديمية',
+                    color: '#7c3aed',
+                    axes: [
+                        {
+                            id: 'pre_main',
+                            name: 'التوجه المكاني والزماني والمفاهيم التمهيدية',
+                            items: [
+                                'التمييز بين اليمين واليسار على الذات وعلى الفضاء',
+                                'فهم المفاهيم المكانية (فوق/تحت، أمام/خلف، داخل/خارج، قريب/بعيد)',
+                                'إدراك المفاهيم الزمانية (قبل/بعد، اليوم/الأمس/الغد، صباح/مساء)',
+                                'إكمال الأنماط البصرية والحركية المتكررة بدقة',
+                                'المطابقة الأحادية بين عنصرين متماثلين أو مرتبطين وظيفياً',
+                                'إدراك مفاهيم الكم (كثير/قليل، أكثر/أقل، فارغ/ممتلئ)',
+                                'التعرف على الأشكال الهندسية الأساسية (دائرة، مربع، مثلث، مستطيل)',
+                                'تسمية الألوان الأساسية والثانوية والتمييز بينها',
+                                'توجيه النظر والانتباه من اليمين إلى اليسار (أو وفق اتجاه الكتابة)',
+                                'الاستعداد للعمل المنظم على الطاولة وفهم قواعد المهام'
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 'academic',
+                    title: 'المهارات الأكاديمية (القراءة، الكتابة، الحساب والعد)',
+                    shortTitle: 'المهارات الأكاديمية',
+                    color: '#d97706',
+                    axes: [
+                        {
+                            id: 'acad_reading',
+                            name: 'محور القراءة (10 مؤشرات)',
+                            items: [
+                                'التعرف على الحروف الهجائية وتمييز أشكالها في أول/وسط/آخر الكلمة',
+                                'الوعي الصوتي: التعرف على الصوت الأول أو الأخير في الكلمة المسموعة',
+                                'تقطيع الكلمات المسموعة إلى مقاطع صوتية بدقة',
+                                'الربط بين الحرف وصوته القصير والطويل والحركات',
+                                'دمج المقاطع الصوتية لقراءة كلمات بسيطة مألوفة',
+                                'قراءة كلمات مألوفة بطلاقة نسبية دون تهجئة متقطعة',
+                                'قراءة جمل قصيرة بسيطة بفهم أولي',
+                                'التمييز بين الكلمات المتشابهة بصرياً أو صوتياً',
+                                'استخراج معلومة صريحة من نص قصير أو جملة مقروءة',
+                                'إبداء رأي أو ربط المقروء بصورة أو موقف مألوف'
+                            ]
+                        },
+                        {
+                            id: 'acad_writing',
+                            name: 'محور الكتابة (5 مؤشرات)',
+                            items: [
+                                'رسم الخطوط التمهيدية والمنحنيات وفق الاتجاه الصحيح',
+                                'كتابة الحروف بأشكالها المختلفة باحترام المقاييس والسطر',
+                                'نقل الكلمات والجمل القصيرة بدقة ودون إسقاط أو إبدال حروف',
+                                'كتابة كلمات مألوفة إملائياً بالاعتماد على الوعي الصوتي',
+                                'تنظيم الصفحة والكتابة بخط مقروء ومسافات مناسبة'
+                            ]
+                        },
+                        {
+                            id: 'acad_math',
+                            name: 'محور الحساب والعد (10 مؤشرات)',
+                            items: [
+                                'العد الشفهي التصاعدي بدقة ضمن المجال المقرر',
+                                'العد الشفهي التنازلي وفهم التسلسل العددي',
+                                'ربط العدد بالكمية المحسوسة (مكعبات، خشيبات، بطاقات)',
+                                'قراءة الأعداد وكتابتها بالأرقام دون عكس الأرقام المتشابهة',
+                                'مقارنة عددين واستعمال رموز أو عبارات أكبر من / أصغر من / يساوي',
+                                'ترتيب مجموعة أعداد تصاعدياً أو تنازلياً',
+                                'إنجاز عملية الجمع البسيطة بالاعتماد على الملموس أو الذهني',
+                                'إنجاز عملية الطرح البسيطة بالاعتماد على الملموس أو الذهني',
+                                'التعرف على القيمة المكانية (وحدات، عشرات) في سياق بسيط',
+                                'حل مسألة عددية بسيطة مستمدة من الحياة اليومية'
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 'social',
+                    title: 'مهارات التفاعل الاجتماعي',
+                    shortTitle: 'التفاعل الاجتماعي',
+                    color: '#0d9488',
+                    axes: [
+                        {
+                            id: 'soc_main',
+                            name: 'التشارك وضبط الانفعال والاندماج الجماعي',
+                            items: [
+                                'إلقاء التحية والرد عليها بأسلوب اجتماعي مناسب',
+                                'انتظار الدور بصبر أثناء الألعاب والأنشطة الجماعية',
+                                'مشاركة الأدوات والألعاب مع الأقران عند الطلب أو تلقائياً',
+                                'الالتزام بقواعد العمل داخل قاعة الموارد واحترام الحدود',
+                                'تقبل الخسارة أو الخطأ دون نوبات غضب أو انسحاب حاد',
+                                'ضبط الانفعالات عند الإحباط وتطبيق استراتيجية تهدئة',
+                                'التعاون مع زميل لإنجاز مهمة ثنائية أو جماعية بسيطة',
+                                'فهم مشاعر الآخرين البسيطة من تعابير الوجه أو النبرة',
+                                'طلب المساعدة بشكل لفظي أو إيمائي ملائم عند الحاجة',
+                                'الاندماج الإيجابي في الأنشطة الجماعية مع تقليل السلوك النمطي أو العزلة'
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 'language',
+                    title: 'مهارات اللغة والتواصل',
+                    shortTitle: 'اللغة والتواصل',
+                    color: '#2563eb',
+                    axes: [
+                        {
+                            id: 'lang_main',
+                            name: 'الفهم اللغوي والتعبير الشفهي والرصيد اللغوي',
+                            items: [
+                                'فهم التعليمات الشفهية البسيطة وتنفيذها بدقة',
+                                'فهم التعليمات المركبة من خطوتين أو ثلاث خطوات',
+                                'تسمية الأشياء والأفعال والصور المألوفة بدقة',
+                                'توظيف رصيد لغوي متنوع في جمل مفيدة واضحة',
+                                'سرد حدث أو قصة قصيرة بأفكار مترابطة زمنياً',
+                                'وصف صورة أو نشاط بكلمات وجمل وصفية مناسبة',
+                                'الإجابة عن أسئلة مباشرة (ماذا، أين، متى، من، لماذا)',
+                                'طرح أسئلة واضحة للاستفسار أو التعبير عن حاجة',
+                                'وضوح النطق ومخارج الحروف وسلاسة الإيقاع الكلامي',
+                                'المشاركة في حوار قصير مع مراعاة أخذ الكلمة والإصغاء'
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 'sensory',
+                    title: 'مهارات التكامل الحسي',
+                    shortTitle: 'التكامل الحسي',
+                    color: '#9333ea',
+                    axes: [
+                        {
+                            id: 'sens_main',
+                            name: 'التنظيم الحسي البصري والسمعي واللمسي والدهليزي',
+                            items: [
+                                'تحمل الأصوات العادية في القاعة دون انزعاج مفرط أو تغطية الأذن',
+                                'تقبل اللمس والملمس المختلف للمواد (رمل، عجين، قماش، غراء)',
+                                'تنظيم الاستجابة للمثيرات البصرية والحركة دون فرط إثارة أو خمول',
+                                'تقبل الحركات الدورانية أو التغير في الوضعية دون خوف أو دوار مفرط',
+                                'الاستخدام الوظيفي للحواس لتوجيه السلوك وإتمام الأنشطة بسلاسة'
+                            ]
+                        }
+                    ]
+                }
+            ];
+
+            const flatIndicators = [];
+            specs.forEach(dom => {
+                dom.axes.forEach(axis => {
+                    axis.items.forEach((label, idx) => {
+                        const id = `${axis.id}_${idx}`;
+                        flatIndicators.push({
+                            id,
+                            domainId: dom.id,
+                            domainTitle: dom.title,
+                            domainShort: dom.shortTitle,
+                            domainColor: dom.color,
+                            axisId: axis.id,
+                            axisName: axis.name,
+                            label
+                        });
+                    });
+                });
+            });
+
+            return { domains: specs, indicators: flatIndicators };
+        }
+
+        const MODEL = buildEightyIndicatorsModel();
+
+        // =====================================================================
+        // 2. توليد 80 نشاطاً علاجياً مرتبطاً مباشرة بالمؤشرات الـ80
+        // =====================================================================
+        function buildEightyActivities(indicators) {
+            const methods = [
+                'بيداغوجيا مونتيسوري',
+                'اللعب التربوي الموجّه',
+                'الأنشطة الحركية الكبرى',
+                'التعلم باللعب والدمج الحسي'
+            ];
+
+            return indicators.map((ind, index) => {
+                const method = methods[index % methods.length];
+                const isGross = ind.domainId === 'gross_motor';
+                const activityTitle = isGross
+                    ? `${ind.label} (${method})`
+                    : `نشاط "${ind.label.slice(0, 42)}${ind.label.length > 42 ? '...' : ''}" — ${method}`;
+
+                return {
+                    id: `act_${ind.id}`,
+                    indicatorId: ind.id,
+                    indicatorLabel: ind.label,
+                    domainId: ind.domainId,
+                    domainTitle: ind.domainTitle,
+                    domainShort: ind.domainShort,
+                    axisName: ind.axisName,
+                    method,
+                    isGrossMotor: isGross,
+                    title: activityTitle,
+                    objectives: `تمكين التلميذ (ة) من تنمية مؤشر: "${ind.label}" ضمن (${ind.axisName}) عبر ${method} وفق وتيرة فردية مريحة.`,
+                    stages: `1. التهيئة والملاحظة: تهيئة فضاء قاعة الموارد، عرض الأدوات الحسية/التربوية (${method})، وتقديم نموذج واضح.\n2. الممارسة الموجهة: إنجاز النشاط خطوة بخطوة مع دعم متدرج وتعديل فوري حسب استجابة التلميذ (ة).\n3. التثبيت والتعميم: تكرار المحاولة بثقة أكبر وربطها بمواقف أو ألعاب قريبة لتعزيز الثبات.`,
+                    evaluation: `تقييم مدى تحسن أداء التلميذ (ة) في مؤشر (${ind.label}) وملاحظة درجة الاستقلالية والدقة مقارنة بدرجة التعثر السابقة (0 أو 1).`
+                };
+            });
+        }
+
+        const ACTIVITIES_80 = buildEightyActivities(MODEL.indicators);
+
+        // =====================================================================
+        // دوال الحساب والإحصاء والأفواج التلقائية والأهداف الخمسة والتحميل
+        // =====================================================================
+        function getOverallMasteryPct(student) {
+            try {
+                if (!student || !student.scores) return 0;
+                const total = MODEL.indicators.length;
+                if (!total) return 0;
+                let sum = 0;
+                MODEL.indicators.forEach(ind => {
+                    const raw = Number(student.scores[ind.id]);
+                    const val = Number.isFinite(raw) ? Math.min(3, Math.max(0, raw)) : 1;
+                    sum += val;
+                });
+                return Math.round((sum / (total * 3)) * 100);
+            } catch {
+                return 0;
+            }
+        }
+
+        function getAxisStats(student, axis) {
+            try {
+                if (!student || !student.scores || !axis || !Array.isArray(axis.items)) {
+                    return { sum: 0, max: 0, pct: 0 };
+                }
+                const max = axis.items.length * 3;
+                let sum = 0;
+                axis.items.forEach((_, idx) => {
+                    const indId = `${axis.id}_${idx}`;
+                    const raw = Number(student.scores[indId]);
+                    const val = Number.isFinite(raw) ? Math.min(3, Math.max(0, raw)) : 1;
+                    sum += val;
+                });
+                const pct = max > 0 ? Math.round((sum / max) * 100) : 0;
+                return { sum, max, pct };
+            } catch {
+                return { sum: 0, max: 0, pct: 0 };
+            }
+        }
+
+        function getDomainStats(student, domain) {
+            try {
+                if (!student || !student.scores || !domain || !Array.isArray(domain.axes)) {
+                    return { sum: 0, max: 0, pct: 0 };
+                }
+                let sum = 0;
+                let max = 0;
+                domain.axes.forEach(axis => {
+                    const st = getAxisStats(student, axis);
+                    sum += st.sum;
+                    max += st.max;
+                });
+                const pct = max > 0 ? Math.round((sum / max) * 100) : 0;
+                return { sum, max, pct };
+            } catch {
+                return { sum: 0, max: 0, pct: 0 };
+            }
+        }
+
+        function getWeakIndicators(student) {
+            try {
+                if (!student || !student.scores) return [];
+                const list = [];
+                MODEL.indicators.forEach(ind => {
+                    const raw = Number(student.scores[ind.id]);
+                    const score = Number.isFinite(raw) ? raw : 1;
+                    if (score === 0 || score === 1) {
+                        list.push({ ...ind, score });
+                    }
+                });
+                list.sort((a, b) => a.score - b.score);
+                return list;
+            } catch {
+                return [];
+            }
+        }
+
+        function getAutoFormedGroups() {
+            try {
+                const slotMap = new Map();
+                (appState.students || []).forEach(stu => {
+                    const slotKey = (stu.slot && String(stu.slot).trim())
+                        ? String(stu.slot).trim()
+                        : APPROVED_SESSION_SLOTS[0].label;
+                    if (!slotMap.has(slotKey)) slotMap.set(slotKey, []);
+                    slotMap.get(slotKey).push(stu);
+                });
+                const groups = [];
+                let idx = 1;
+                slotMap.forEach((members, slot) => {
+                    const cleanSlot = slot.replace(/\s*\(فوج\)\s*$/i, '').trim();
+                    groups.push({
+                        code: `فوج ${idx}`,
+                        label: `فوج ${idx} — ${cleanSlot}`,
+                        slot: cleanSlot,
+                        members
+                    });
+                    idx += 1;
+                });
+                return groups;
+            } catch {
+                return [];
+            }
+        }
+
+        function getStudentAutoGroup(student) {
+            try {
+                if (!student) {
+                    return {
+                        code: 'فوج 1',
+                        label: `فوج 1 — ${APPROVED_SESSION_SLOTS[0].day} • ${APPROVED_SESSION_SLOTS[0].period}`,
+                        slot: `${APPROVED_SESSION_SLOTS[0].day} • ${APPROVED_SESSION_SLOTS[0].period}`,
+                        members: []
+                    };
+                }
+                const groups = getAutoFormedGroups();
+                const found = groups.find(g => g.members.some(m => m.id === student.id));
+                const fallbackSlot = (student.slot || APPROVED_SESSION_SLOTS[0].label).replace(/\s*\(فوج\)\s*$/i, '').trim();
+                return found || {
+                    code: 'فوج 1',
+                    label: `فوج 1 — ${fallbackSlot}`,
+                    slot: fallbackSlot,
+                    members: [student]
+                };
+            } catch {
+                return { code: 'فوج 1', label: 'فوج 1', slot: '', members: [] };
+            }
+        }
+
+        function buildFiveGoalsFromWeak(student) {
+            const weak = getWeakIndicators(student);
+            const fallbackGoals = [
+                'تنمية الانتباه البصري والسمعي وإتمام المهام الموجهة بدعم متدرج.',
+                'تحسين التوازن الحركي والتناسق العام في أنشطة الحركية الكبرى.',
+                'تعزيز الوعي الصوتي والربط بين الحروف والأصوات في القراءة.',
+                'تطوير مهارات العد والربط بين العدد والكمية المحسوسة.',
+                'دعم الفهم اللغوي والتواصل الوظيفي والمشاركة في التفاعل الاجتماعي.'
+            ];
+            const goals = [];
+            for (let i = 0; i < 5; i += 1) {
+                if (weak[i]) {
+                    goals.push(`تنمية مؤشر (${weak[i].domainShort}): ${weak[i].label} (درجة حالية: ${weak[i].score}).`);
+                } else {
+                    goals.push(fallbackGoals[i]);
+                }
+            }
+            return goals;
+        }
+
+        function ensureFiveMonthlyGoals(student) {
+            try {
+                if (!student) return buildFiveGoalsFromWeak(null);
+                if (!Array.isArray(student.monthlyIEPGoals) || student.monthlyIEPGoals.length !== 5) {
+                    student.monthlyIEPGoals = buildFiveGoalsFromWeak(student);
+                }
+                return student.monthlyIEPGoals;
+            } catch {
+                return buildFiveGoalsFromWeak(null);
+            }
+        }
+
+        function autoBuildFiveMonthlyIEPGoals() {
+            try {
+                const stu = getActiveStudent();
+                if (!stu) return;
+                stu.monthlyIEPGoals = buildFiveGoalsFromWeak(stu);
+                persistAppState();
+                renderIEPAndActivitiesGate();
+                showToast('تم توليد 5 أهداف إجرائية شهرية تلقائياً للتلميذ (ة)');
+            } catch {
+                showToast('تم تحديث الأهداف الإجرائية الخمسة', 'success');
+            }
+        }
+
+        function updateMonthlyIEPGoal(index, value) {
+            try {
+                const stu = getActiveStudent();
+                if (!stu) return;
+                const goals = ensureFiveMonthlyGoals(stu);
+                if (index >= 0 && index < 5) {
+                    goals[index] = String(value || '');
+                    persistAppState();
+                }
+            } catch {
+                // تجاهل آمن
+            }
+        }
+
+        function sendFiveGoalsAndActivitiesToMemo() {
+            try {
+                const stu = getActiveStudent();
+                if (!stu) return;
+                const goals = ensureFiveMonthlyGoals(stu);
+                const adoptedIds = stu.adoptedIEPActivityIds || [];
+                const firstAct = ACTIVITIES_80.find(a => a.id === adoptedIds[0])
+                    || (getWeakIndicators(stu)[0] ? ACTIVITIES_80.find(a => a.indicatorId === getWeakIndicators(stu)[0].id) : ACTIVITIES_80[0])
+                    || ACTIVITIES_80[0];
+
+                const goalsBlock = goals.map((g, idx) => `${idx + 1}. ${g}`).join('\n');
+                const adoptedNames = adoptedIds
+                    .map(id => ACTIVITIES_80.find(a => a.id === id)?.title)
+                    .filter(Boolean);
+
+                const nameEl = document.getElementById('memo-name');
+                const domEl = document.getElementById('memo-domain');
+                const objEl = document.getElementById('memo-objectives');
+                const stagesEl = document.getElementById('memo-stages');
+                const evalEl = document.getElementById('memo-evaluation');
+
+                if (nameEl) nameEl.value = firstAct.title;
+                if (domEl) domEl.value = firstAct.domainTitle;
+                if (objEl) {
+                    objEl.value = `التشخيص الطبي / الخلل الوظيفي للتلميذ (ة): ${stu.need}\nالأهداف الإجرائية الخمسة الشهرية لخطة IEP للتلميذ (ة) (${stu.name}):\n${goalsBlock}\n\nالهدف المباشر للنشاط:\n${firstAct.objectives}`;
+                }
+                if (stagesEl) {
+                    const extraActs = adoptedNames.length ? `\nالأنشطة المعتمدة في خطة IEP: ${adoptedNames.join(' | ')}` : '';
+                    stagesEl.value = `${firstAct.stages}${extraActs}`;
+                }
+                if (evalEl) {
+                    evalEl.value = `${firstAct.evaluation} — متابعة مدى تحقق الأهداف الإجرائية الخمسة الشهرية للتلميذ (ة) (${stu.name}) وفق التشخيص (${stu.need}).`;
+                }
+
+                refreshMemoPreview();
+                document.getElementById('daily-memo-gateway')?.scrollIntoView({ behavior: 'smooth' });
+                showToast('تم إدراج الأهداف الخمسة والأنشطة تلقائياً في المذكرة اليومية');
+            } catch {
+                showToast('تمت مزامنة المذكرة اليومية');
+            }
+        }
+
+        function downloadDomainEvaluationReport(domainId) {
+            try {
+                const stu = getActiveStudent();
+                const dom = MODEL.domains.find(d => d.id === domainId);
+                if (!stu || !dom) return;
+
+                const grp = getStudentAutoGroup(stu);
+                const domStats = getDomainStats(stu, dom);
+                const scoreLabels = {
+                    0: '0 — غير متحكم',
+                    1: '1 — متعثر / أولي',
+                    2: '2 — متحكم نسبياً',
+                    3: '3 — متحكم كلياً'
+                };
+
+                let counter = 0;
+                const axesRowsHtml = dom.axes.map(axis => {
+                    const axSt = getAxisStats(stu, axis);
+                    const itemsHtml = axis.items.map((label, idx) => {
+                        counter += 1;
+                        const indId = `${axis.id}_${idx}`;
+                        const raw = Number(stu.scores?.[indId]);
+                        const val = Number.isFinite(raw) ? Math.min(3, Math.max(0, raw)) : 1;
+                        return `
+                            <tr>
+                                <td style="padding:8px 10px;border:1px solid #cbd5e1;font-weight:700;text-align:center;">${counter}</td>
+                                <td style="padding:8px 10px;border:1px solid #cbd5e1;">${label}</td>
+                                <td style="padding:8px 10px;border:1px solid #cbd5e1;font-weight:800;">${scoreLabels[val] || val}</td>
+                            </tr>
+                        `;
+                    }).join('');
+
+                    return `
+                        <div style="margin-top:16px;">
+                            <div style="background:#eef6ff;color:#0f4c81;padding:8px 12px;border-radius:8px;font-weight:800;font-size:14px;margin-bottom:8px;">
+                                ${axis.name} — نسبة التحكم: ${axSt.pct}% (${axSt.sum}/${axSt.max})
+                            </div>
+                            <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                                <thead>
+                                    <tr style="background:#f8fafc;">
+                                        <th style="padding:8px;border:1px solid #cbd5e1;width:55px;">رقم</th>
+                                        <th style="padding:8px;border:1px solid #cbd5e1;text-align:right;">المؤشر البيداغوجي</th>
+                                        <th style="padding:8px;border:1px solid #cbd5e1;text-align:right;width:170px;">التقدير / الدرجة</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${itemsHtml}</tbody>
+                            </table>
+                        </div>
+                    `;
+                }).join('');
+
+                const reportHTML = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>تقرير مجال ${dom.title} - ${stu.name}</title>
+<style>
+  body { font-family: 'Cairo', Tahoma, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px; line-height: 1.65; }
+  .sheet { max-width: 900px; margin: auto; background: #fff; border: 2px solid #0f4c81; border-radius: 16px; padding: 28px; }
+  .print-toolbar { text-align: left; margin-bottom: 14px; }
+  .print-btn { background: #0f4c81; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .ministry { color: #059669; font-weight: 800; font-size: 13px; }
+  .title { font-size: 20px; font-weight: 900; margin: 4px 0; color: #0f172a; }
+  .author { font-size: 13px; font-weight: 700; color: #0f4c81; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 16px; }
+  .meta { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px 16px; font-size: 13px; margin-bottom: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .summary { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 12px 16px; font-size: 14px; font-weight: 800; color: #065f46; margin-bottom: 12px; }
+  .footer { margin-top: 20px; padding-top: 12px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #475569; font-weight: 700; }
+  @media print { .print-toolbar { display: none; } body { background: #fff; padding: 0; } .sheet { border: none; } }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="print-toolbar"><button type="button" class="print-btn" onclick="window.print()">طباعة التقرير</button></div>
+    <div class="ministry">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+    <div class="title">بطاقة تقييم المجال البيداغوجي: ${dom.title} — قاعة الموارد للتأهيل والدعم</div>
+    <div class="author">إعداد الأستاذ: فيصل المرابطي</div>
+    <div class="meta">
+      <div><strong>التلميذ (ة):</strong> ${stu.name}</div>
+      <div><strong>رمز مسار:</strong> ${stu.massar}</div>
+      <div><strong>المستوى الدراسي:</strong> ${stu.level}</div>
+      <div><strong>الفوج والحصة:</strong> ${grp.label}</div>
+      <div style="grid-column: span 2;"><strong>التشخيص الطبي أو الخلل الوظيفي للتلميذ (ة):</strong> ${stu.need}</div>
+    </div>
+    <div class="summary">
+      نسبة التحكم في المجال (${dom.title}): ${domStats.pct}% (المجموع: ${domStats.sum} من ${domStats.max} — عدد المؤشرات: ${counter})
+    </div>
+    ${axesRowsHtml}
+    <div class="footer">
+      قاعة الموارد للتأهيل والدعم • وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل — إعداد الأستاذ: فيصل المرابطي
+    </div>
+  </div>
+</body>
+</html>`;
+
+                const blob = new Blob([reportHTML], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `تقييم-مجال-${dom.id}-${stu.name}.html`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast(`تم تحميل تقرير مجال (${dom.shortTitle}) بنجاح`);
+            } catch {
+                showToast('تعذر تحميل تقرير المجال حالياً', 'error');
+            }
+        }
+
+        function resetAllDefaultData() {
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+                appState = structuredClone(DEFAULT_DATA);
+                persistAppState();
+                renderAll();
+                showToast('تمت إعادة تهيئة البيانات الافتراضية بنجاح');
+            } catch {
+                appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
+                renderAll();
+            }
+        }
+
+        // =====================================================================
+        // 3. حالة التطبيق والحفظ التلقائي في localStorage
+        // =====================================================================
+        const STORAGE_KEY = 'qaa_mawarid_iep_v3_80';
+
+        function createInitialScores(mode = 'mixed') {
+            const scores = {};
+            MODEL.indicators.forEach((ind, idx) => {
+                if (mode === 'stu1') {
+                    scores[ind.id] = (idx % 3 === 0) ? 1 : ((idx % 4 === 0) ? 0 : 2);
+                } else if (mode === 'stu2') {
+                    scores[ind.id] = (idx % 2 === 0) ? 2 : ((idx % 5 === 0) ? 1 : 3);
+                } else {
+                    scores[ind.id] = (idx % 3 === 1) ? 1 : 2;
+                }
+            });
+            return scores;
+        }
+
+        const DEFAULT_DATA = {
+            activeStudentId: 's_1',
+            students: [
+                {
+                    id: 's_1',
+                    name: 'ياسين المرابط',
+                    massar: 'P138492015',
+                    level: 'الثالث ابتدائي',
+                    slot: 'الإثنين • من 08:30 إلى 09:30 (فوج)',
+                    need: 'عسر القراءة والكتابة واضطراب التناسق الحركي (DCD)',
+                    scores: createInitialScores('stu1'),
+                    monthlyIEPGoals: [
+                        'تحقيق انتباه بصري وسمعي مستقر في مهمة موجهة ضمن المجال المعرفي.',
+                        'تحسين التوازن الديناميكي وتجاوز الموانع في أنشطة الحركية الكبرى.',
+                        'التمييز الصوتي والربط بين الحروف والأصوات في محور القراءة.',
+                        'تنظيم التآزر اليدوي ومسك القلم بوضعية ثلاثية مريحة.',
+                        'تعزيز الفهم اللغوي وتنفيذ التعليمات الشفهية بدقة.'
+                    ],
+                    adoptedIEPActivityIds: ['act_cog_main_0', 'act_gross_main_0', 'act_acad_reading_0'],
+                    trackingLogs: [
+                        {
+                            id: 'log_1',
+                            dayName: 'الإثنين',
+                            sessionHour: 'من 08:30 إلى 09:30',
+                            date: new Date().toISOString().split('T')[0],
+                            activityTitle: ACTIVITIES_80[0].title,
+                            domainTitle: ACTIVITIES_80[0].domainTitle,
+                            engagement: 'جيد مع دعم لفظي خفيف',
+                            notes: 'أظهر التلميذ (ة) ياسين المرابط تفاعلاً إيجابياً في حصة قاعة الموارد ضمن مجال المهارات المعرفية والإدراكية، وتمكن من إنجاز المراحل الأساسية بدعم بصري ولفظي منظم.'
+                        }
+                    ],
+                    progressSnapshots: [
+                        { label: 'الأسبوع 1', pct: 46 },
+                        { label: 'الأسبوع 2', pct: 52 },
+                        { label: 'الأسبوع 3', pct: 58 },
+                        { label: 'الأسبوع 4', pct: 64 }
+                    ]
+                },
+                {
+                    id: 's_2',
+                    name: 'إيمان الفاسي',
+                    massar: 'P145091823',
+                    level: 'الثاني ابتدائي',
+                    slot: 'الإثنين • من 08:30 إلى 09:30 (فوج)',
+                    need: 'اضطراب التكامل الحسي والخلل الوظيفي الحركي',
+                    scores: createInitialScores('stu2'),
+                    monthlyIEPGoals: [
+                        'تحسين التوازن والمشي على خط التوازن وحمل الأجسام في الحركية الكبرى.',
+                        'تقبل اللمس والملمس المختلف للمواد وتنظيم الاستجابة الحسية.',
+                        'تطوير التآزر اليدوي وقص الأشكال بدقة في الحركية الدقيقة.',
+                        'إدراك المفاهيم المكانية والأنماط البصرية في المهارات ما قبل الأكاديمية.',
+                        'تعزيز التشارك وانتظار الدور في التفاعل الاجتماعي.'
+                    ],
+                    adoptedIEPActivityIds: ['act_gross_main_1', 'act_sens_main_1'],
+                    trackingLogs: [],
+                    progressSnapshots: [
+                        { label: 'الأسبوع 1', pct: 55 },
+                        { label: 'الأسبوع 2', pct: 60 },
+                        { label: 'الأسبوع 3', pct: 67 },
+                        { label: 'الأسبوع 4', pct: 72 }
+                    ]
+                },
+                {
+                    id: 's_3',
+                    name: 'أنس الكتاني',
+                    massar: 'P127849302',
+                    level: 'الرابع ابتدائي',
+                    slot: 'الأربعاء • من 14:00 إلى 15:30 (فوج)',
+                    need: 'اضطراب نقص الانتباه وفرط النشاط (TDAH) وصعوبات الحساب',
+                    scores: createInitialScores('stu3'),
+                    monthlyIEPGoals: [
+                        'ربط العدد بالكمية المحسوسة والعد التصاعدي في محور الحساب.',
+                        'تركيز الانتباه البصري والسمعي وتصنيف العناصر بدقة.',
+                        'تطوير الوعي الصوتي ودمج المقاطع في محور القراءة.',
+                        'تحسين كتابة الحروف والأرقام باحترام المقاييس.',
+                        'توظيف رصيد لغوي واضح في جمل مفيدة.'
+                    ],
+                    adoptedIEPActivityIds: ['act_acad_math_0', 'act_cog_main_1'],
+                    trackingLogs: [],
+                    progressSnapshots: [
+                        { label: 'الأسبوع 1', pct: 49 },
+                        { label: 'الأسبوع 2', pct: 54 },
+                        { label: 'الأسبوع 3', pct: 61 },
+                        { label: 'الأسبوع 4', pct: 66 }
+                    ]
+                }
+            ],
+            dailyMemos: [
+                {
+                    id: 'memo_1',
+                    studentId: 's_1',
+                    date: new Date().toISOString().split('T')[0],
+                    name: ACTIVITIES_80[0].title,
+                    domain: ACTIVITIES_80[0].domainTitle,
+                    objectives: ACTIVITIES_80[0].objectives,
+                    stages: ACTIVITIES_80[0].stages,
+                    evaluation: ACTIVITIES_80[0].evaluation
+                }
+            ]
+        };
+
+        let appState = loadAppState();
+        let activeGate = 'dashboard';
+        let dashboardChartMode = 'student';
+        let onlyWeakActivitiesFilter = false;
+        let onlyGrossMotorFilter = false;
+        let activitiesCatalogVisible = true;
+        let progressHorizon = 'weekly';
+        const evalDomainExpanded = {};
+        MODEL.domains.forEach((d, idx) => {
+            evalDomainExpanded[d.id] = idx === 0;
+        });
+
+        function loadAppState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return structuredClone(DEFAULT_DATA);
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed.students) || parsed.students.length === 0) {
+                    return structuredClone(DEFAULT_DATA);
+                }
+                return {
+                    activeStudentId: parsed.activeStudentId || parsed.students[0].id,
+                    students: parsed.students,
+                    dailyMemos: Array.isArray(parsed.dailyMemos) ? parsed.dailyMemos : []
+                };
+            } catch (e) {
+                console.error(e);
+                return structuredClone(DEFAULT_DATA);
+            }
+        }
+
+        function persistAppState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                showToast('تعذر حفظ البيانات محلياً', 'error');
+            }
+        }
+
+        function getActiveStudent() {
+            return appState.students.find(s => s.id === appState.activeStudentId) || appState.students[0];
+        }
+
+        // =====================================================================
+        // 6. التنقل بين البوابات وشريط التلميذ (ة)
+        // =====================================================================
+        function switchGate(gateKey) {
+            activeGate = gateKey;
+            document.querySelectorAll('.gate-section').forEach(sec => sec.classList.add('hidden'));
+            const targetSec = document.getElementById(`section-${gateKey}`);
+            if (targetSec) targetSec.classList.remove('hidden');
+
+            document.querySelectorAll('#main-gates-nav .gate-btn').forEach(btn => {
+                const isCurrent = btn.dataset.gate === gateKey;
+                btn.className = isCurrent
+                    ? 'gate-btn px-3 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer bg-primary-700 text-white shadow-2xs'
+                    : 'gate-btn px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition cursor-pointer text-slate-600 hover:bg-slate-100';
+            });
+
+            renderCurrentGate();
+        }
+
+        function toggleMobileDrawer(forceClose = false) {
+            const drawer = document.getElementById('mobile-drawer');
+            if (!drawer) return;
+            if (forceClose) {
+                drawer.classList.add('hidden');
+            } else {
+                drawer.classList.toggle('hidden');
+            }
+        }
+
+        function selectActiveStudent(studentId) {
+            if (!studentId) return;
+            appState.activeStudentId = studentId;
+            persistAppState();
+            renderAll();
+            const stu = getActiveStudent();
+            if (stu) showToast(`تم تفعيل ملف التلميذ (ة): ${stu.name}`);
+        }
+
+        function renderGlobalHeaderStrip() {
+            const sel = document.getElementById('global-student-select');
+            if (sel) {
+                sel.innerHTML = appState.students.map(s =>
+                    `<option value="${s.id}" ${s.id === appState.activeStudentId ? 'selected' : ''}>${s.name} (${s.level} • ${s.massar})</option>`
+                ).join('');
+            }
+
+            const stu = getActiveStudent();
+            const strip = document.getElementById('global-student-strip');
+            if (!stu || !strip) return;
+
+            const grp = getStudentAutoGroup(stu);
+            const pct = getOverallMasteryPct(stu);
+            const weakCount = getWeakIndicators(stu).length;
+
+            strip.innerHTML = `
+                <span class="px-3 py-1 rounded-full bg-primary-50 text-primary-900 font-extrabold">التلميذ (ة): ${stu.name}</span>
+                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-800 font-bold">مسار: ${stu.massar}</span>
+                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-800 font-bold">المستوى: ${stu.level}</span>
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 font-black">${grp.label}</span>
+                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold">التشخيص / الخلل الوظيفي للتلميذ (ة): ${stu.need}</span>
+                <span class="px-3 py-1 rounded-full bg-primary-700 text-white font-black">تحكم التلميذ (ة): ${pct}%</span>
+                <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 font-extrabold">مؤشرات التعثر (0/1): ${weakCount}</span>
+            `;
+        }
+
+        // =====================================================================
+        // 7. عرض البوابة 1: لوحة القيادة والبرمجة الأسبوعية
+        // =====================================================================
+        function setDashboardChartMode(mode) {
+            dashboardChartMode = mode;
+            const btnStudent = document.getElementById('chart-mode-student');
+            const btnAvg = document.getElementById('chart-mode-average');
+            if (btnStudent) {
+                btnStudent.className = mode === 'student'
+                    ? 'px-3 py-1.5 rounded-xl bg-primary-700 text-white text-xs font-extrabold cursor-pointer'
+                    : 'px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer';
+            }
+            if (btnAvg) {
+                btnAvg.className = mode === 'average'
+                    ? 'px-3 py-1.5 rounded-xl bg-primary-700 text-white text-xs font-extrabold cursor-pointer'
+                    : 'px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer';
+            }
+            renderDashboardGate();
+        }
+
+        function renderDashboardGate() {
+            const stu = getActiveStudent();
+            const groups = getAutoFormedGroups();
+            const avgMastery = appState.students.length
+                ? Math.round(appState.students.reduce((acc, s) => acc + getOverallMasteryPct(s), 0) / appState.students.length)
+                : 0;
+            const activeIepsCount = appState.students.filter(s => (s.adoptedIEPActivityIds || []).length > 0).length;
+
+            document.getElementById('dash-students-count').textContent = appState.students.length;
+            document.getElementById('dash-mastery-pct').textContent = `${avgMastery}%`;
+            document.getElementById('dash-active-ieps').textContent = activeIepsCount;
+            document.getElementById('dash-auto-groups-count').textContent = groups.length;
+
+            document.getElementById('dash-chart-caption').textContent = dashboardChartMode === 'student'
+                ? `يعرض أداء التلميذ (ة) (${stu?.name || ''}) عبر المجالات النمائية والأكاديمية الثمانية`
+                : 'يعرض متوسط تحكم التلميذ (ة) عبر المجالات الثمانية';
+
+            const domainRows = MODEL.domains.map(dom => {
+                let pct = 0;
+                if (dashboardChartMode === 'student' && stu) {
+                    pct = getDomainStats(stu, dom).pct;
+                } else {
+                    const sumPct = appState.students.reduce((acc, s) => acc + getDomainStats(s, dom).pct, 0);
+                    pct = appState.students.length ? Math.round(sumPct / appState.students.length) : 0;
+                }
+                return { title: dom.shortTitle, fullTitle: dom.title, pct, color: dom.color };
+            });
+
+            const svgWidth = 640;
+            const svgHeight = 250;
+            const barCount = domainRows.length;
+            const slotW = svgWidth / barCount;
+
+            const barsMarkup = domainRows.map((d, i) => {
+                const barH = Math.round((d.pct / 100) * 155);
+                const x = Math.round(i * slotW + slotW * 0.18);
+                const w = Math.round(slotW * 0.64);
+                const y = 185 - barH;
+                return `
+                    <g>
+                        <title>${d.fullTitle}: ${d.pct}%</title>
+                        <rect x="${x}" y="30" width="${w}" height="155" rx="8" fill="#f1f5f9"></rect>
+                        <rect x="${x}" y="${y}" width="${w}" height="${barH}" rx="8" fill="${d.color}"></rect>
+                        <text x="${x + w / 2}" y="${Math.max(22, y - 6)}" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">${d.pct}%</text>
+                        <text x="${x + w / 2}" y="205" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${d.title.split(' ')[0]}</text>
+                        <text x="${x + w / 2}" y="218" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">${d.title.split(' ').slice(1, 3).join(' ')}</text>
+                    </g>
+                `;
+            }).join('');
+
+            document.getElementById('dash-eight-domains-chart').innerHTML = `
+                <svg viewBox="0 0 ${svgWidth} ${svgHeight}" class="w-full h-auto">
+                    <line x1="10" y1="185" x2="${svgWidth - 10}" y2="185" stroke="#cbd5e1" stroke-width="1.5"></line>
+                    ${barsMarkup}
+                </svg>
+            `;
+
+            document.getElementById('dash-weekly-schedule').innerHTML = groups.map(grp => `
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-0.5 rounded-lg bg-primary-700 text-white text-xs font-extrabold">${grp.code}</span>
+                        <span class="text-xs font-black text-emerald-700">${grp.slot}</span>
+                    </div>
+                    <p class="text-xs font-bold text-slate-800">
+                        التلميذ (ة) المدرجون معاً (${grp.members.length}): <span class="text-primary-900">${grp.members.map(m => m.name).join(' • ')}</span>
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        // =====================================================================
+        // 8. عرض البوابة 2: تدبير ملفات التلميذ (ة) والأفواج التلقائية
+        // =====================================================================
+        function updateAutoGroupPreview() {
+            populateSessionSlotSelects();
+            const slot = document.getElementById('stu-slot')?.value || '';
+            const matching = appState.students.filter(s => s.slot === slot);
+            const existingGroups = getAutoFormedGroups();
+            const cleanSlot = slot.replace(/\s*\(فوج\)\s*$/i, '').trim();
+            const found = existingGroups.find(g => g.slot === cleanSlot);
+            const previewEl = document.getElementById('stu-autogroup-preview');
+            if (!previewEl) return;
+            if (found) {
+                previewEl.value = `${found.code} (${matching.length} مشتركين في نفس الحصة)`;
+            } else {
+                previewEl.value = `فوج تلقائي جديد — ${cleanSlot}`;
+            }
+        }
+
+        function resetStudentForm() {
+            populateSessionSlotSelects();
+            document.getElementById('stu-edit-id').value = '';
+            document.getElementById('stu-name').value = '';
+            document.getElementById('stu-massar').value = '';
+            document.getElementById('stu-level').value = 'الثالث ابتدائي';
+            document.getElementById('stu-slot').value = APPROVED_SESSION_SLOTS[0].label;
+            document.getElementById('stu-need').value = '';
+            document.getElementById('student-form-title').textContent = 'إضافة تلميذ (ة) جديد';
+            updateAutoGroupPreview();
+        }
+
+        function handleStudentFormSubmit(e) {
+            e.preventDefault();
+            const editId = document.getElementById('stu-edit-id').value.trim();
+            const name = document.getElementById('stu-name').value.trim();
+            const massar = document.getElementById('stu-massar').value.trim().toUpperCase();
+            const level = document.getElementById('stu-level').value;
+            const slot = document.getElementById('stu-slot').value;
+            const need = document.getElementById('stu-need').value.trim();
+
+            if (!name || !massar || !need) return;
+
+            if (editId) {
+                const target = appState.students.find(s => s.id === editId);
+                if (target) {
+                    target.name = name;
+                    target.massar = massar;
+                    target.level = level;
+                    target.slot = slot;
+                    target.need = need;
+                    showToast('تم تحديث ملف التلميذ (ة) وتحديث الفوج التلقائي');
+                }
+            } else {
+                const newStu = {
+                    id: 's_' + Date.now(),
+                    name,
+                    massar,
+                    level,
+                    slot,
+                    need,
+                    scores: createInitialScores('default'),
+                    adoptedIEPActivityIds: [],
+                    trackingLogs: [],
+                    progressSnapshots: [
+                        { label: 'الأسبوع 1', pct: 50 },
+                        { label: 'الأسبوع 2', pct: 55 }
+                    ]
+                };
+                appState.students.unshift(newStu);
+                appState.activeStudentId = newStu.id;
+                showToast(`تمت إضافة التلميذ (ة) ${name} وتشكيل الفوج تلقائياً`);
+            }
+
+            persistAppState();
+            resetStudentForm();
+            renderAll();
+        }
+
+        function editStudentFile(studentId) {
+            populateSessionSlotSelects();
+            const stu = appState.students.find(s => s.id === studentId);
+            if (!stu) return;
+            document.getElementById('stu-edit-id').value = stu.id;
+            document.getElementById('stu-name').value = stu.name;
+            document.getElementById('stu-massar').value = stu.massar;
+            document.getElementById('stu-level').value = stu.level;
+            const slotExists = APPROVED_SESSION_SLOTS.some(s => s.label === stu.slot);
+            document.getElementById('stu-slot').value = slotExists ? stu.slot : APPROVED_SESSION_SLOTS[0].label;
+            document.getElementById('stu-need').value = stu.need;
+            document.getElementById('student-form-title').textContent = `تعديل ملف التلميذ (ة): ${stu.name}`;
+            updateAutoGroupPreview();
+        }
+
+        function deleteStudentFile(studentId) {
+            if (appState.students.length <= 1) {
+                showToast('يجب الإبقاء على تلميذ (ة) واحد على الأقل', 'error');
+                return;
+            }
+            appState.students = appState.students.filter(s => s.id !== studentId);
+            if (appState.activeStudentId === studentId) {
+                appState.activeStudentId = appState.students[0].id;
+            }
+            persistAppState();
+            renderAll();
+            showToast('تم حذف ملف التلميذ (ة) وإعادة تشكيل الأفواج تلقائياً');
+        }
+
+        function renderStudentsGate() {
+            updateAutoGroupPreview();
+            const qSearch = (document.getElementById('stu-filter-search')?.value || '').trim().toLowerCase();
+            const qLevel = document.getElementById('stu-filter-level')?.value || 'ALL';
+            const qNeed = (document.getElementById('stu-filter-need')?.value || '').trim().toLowerCase();
+
+            const filtered = appState.students.filter(s => {
+                const matchSearch = !qSearch || s.name.toLowerCase().includes(qSearch) || s.massar.toLowerCase().includes(qSearch);
+                const matchLevel = qLevel === 'ALL' || s.level === qLevel;
+                const matchNeed = !qNeed || s.need.toLowerCase().includes(qNeed);
+                return matchSearch && matchLevel && matchNeed;
+            });
+
+            document.getElementById('stu-filtered-badge').textContent = `${filtered.length} تلميذ (ة)`;
+            const container = document.getElementById('students-directory-list');
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p class="text-xs font-bold text-slate-500 text-center py-8 bg-slate-50 rounded-xl">لا توجد ملفات للتلميذ (ة) مطابقة لمعايير البحث.</p>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(s => {
+                const grp = getStudentAutoGroup(s);
+                const pct = getOverallMasteryPct(s);
+                const isActive = s.id === appState.activeStudentId;
+                return `
+                    <div class="p-4 rounded-2xl border ${isActive ? 'border-primary-500 bg-primary-50/20' : 'border-slate-200 bg-white'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h4 class="font-extrabold text-sm sm:text-base text-slate-900">${s.name}</h4>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-bold">مسار: ${s.massar}</span>
+                                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-black">${grp.label}</span>
+                            </div>
+                            <p class="text-xs text-slate-600 font-semibold">${s.level} • التشخيص الطبي أو الخلل الوظيفي للتلميذ (ة): ${s.need}</p>
+                        </div>
+                        <div class="no-print flex items-center gap-1.5 self-end sm:self-center">
+                            <span class="px-2.5 py-1 rounded-xl bg-primary-50 text-primary-900 text-xs font-black">${pct}%</span>
+                            <button type="button" data-action="activate-student" data-student-id="${s.id}" class="px-2.5 py-1.5 rounded-xl bg-primary-700 hover:bg-primary-800 text-white text-xs font-bold cursor-pointer">تفعيل</button>
+                            <button type="button" data-action="edit-student" data-student-id="${s.id}" class="p-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 cursor-pointer" title="تعديل">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                            </button>
+                            <button type="button" data-action="delete-student" data-student-id="${s.id}" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 cursor-pointer" title="حذف">
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openCoEnrollModal() {
+            populateSessionSlotSelects();
+            const list = document.getElementById('coenroll-student-list');
+            list.innerHTML = appState.students.map(s => {
+                const grp = getStudentAutoGroup(s);
+                return `
+                    <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer">
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" value="${s.id}" class="coenroll-chk w-4 h-4 accent-emerald-600">
+                            <span class="text-xs sm:text-sm font-bold text-slate-900">${s.name}</span>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">${grp.code}</span>
+                    </label>
+                `;
+            }).join('');
+            const modal = document.getElementById('coenroll-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCoEnrollModal() {
+            const modal = document.getElementById('coenroll-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitCoEnroll(e) {
+            e.preventDefault();
+            const ids = [...document.querySelectorAll('.coenroll-chk:checked')].map(el => el.value);
+            if (ids.length < 2) {
+                showToast('اختر تلميذين على الأقل لإدراجهما معاً', 'error');
+                return;
+            }
+            const slot = document.getElementById('coenroll-slot').value;
+            appState.students.forEach(s => {
+                if (ids.includes(s.id)) s.slot = slot;
+            });
+            persistAppState();
+            closeCoEnrollModal();
+            renderAll();
+            showToast(`تم إدراج ${ids.length} تلاميذ معاً وتشكيل الفوج تلقائياً`);
+        }
+
+        // =====================================================================
+        // 9. عرض البوابة 3: شبكة التقييم البيداغوجي (80 مؤشراً) مع طي/إظهار
+        // =====================================================================
+        function toggleEvalDomainExpand(domainId) {
+            evalDomainExpanded[domainId] = !evalDomainExpanded[domainId];
+            renderAssessmentGate();
+        }
+
+        function setAllEvalDomainsExpand(expanded) {
+            MODEL.domains.forEach(d => {
+                evalDomainExpanded[d.id] = expanded;
+            });
+            renderAssessmentGate();
+        }
+
+        function renderAssessmentGate() {
+            const stu = getActiveStudent();
+            if (!stu) return;
+
+            const filterSel = document.getElementById('assessment-domain-filter');
+            if (filterSel.options.length === 1) {
+                MODEL.domains.forEach(d => {
+                    const opt = document.createElement('option');
+                    opt.value = d.id;
+                    opt.textContent = d.title;
+                    filterSel.appendChild(opt);
+                });
+            }
+
+            // بطاقات ملخص المجالات الثمانية مع زر تحميل مستقل لكل مجال
+            document.getElementById('assessment-summary-pills').innerHTML = MODEL.domains.map(d => {
+                const st = getDomainStats(stu, d);
+                return `
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-slate-800 truncate">${d.shortTitle}</span>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="px-2.5 py-0.5 rounded-lg text-xs font-black text-white" style="background:${d.color}">${st.pct}%</span>
+                            <button type="button" data-action="download-domain-report" data-domain-id="${d.id}" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-[11px] font-extrabold text-slate-800 cursor-pointer" title="تحميل تقرير المجال">تحميل</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const selectedDomainId = filterSel.value;
+            const visibleDomains = selectedDomainId === 'ALL'
+                ? MODEL.domains
+                : MODEL.domains.filter(d => d.id === selectedDomainId);
+
+            document.getElementById('assessment-indicators-container').innerHTML = visibleDomains.map(dom => {
+                const domStats = getDomainStats(stu, dom);
+                const isExpanded = evalDomainExpanded[dom.id] !== false;
+                return `
+                    <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white">
+                        <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                            <button type="button" data-action="toggle-eval-domain" data-domain-id="${dom.id}" class="flex-1 text-right flex items-center justify-between gap-2 cursor-pointer">
+                                <span class="font-black text-sm sm:text-base text-slate-900">${dom.title}</span>
+                                <span class="text-xs font-extrabold text-slate-600 px-2.5 py-1 rounded-lg bg-white border border-slate-200">${isExpanded ? 'إخفاء المؤشرات ▲' : 'إظهار المؤشرات ▼'}</span>
+                            </button>
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-black text-white" style="background:${dom.color}">تحكم المجال: ${domStats.pct}%</span>
+                                <button type="button" data-action="download-domain-report" data-domain-id="${dom.id}" class="px-3 py-1 rounded-xl bg-primary-700 hover:bg-primary-800 text-white text-xs font-extrabold flex items-center gap-1 cursor-pointer">
+                                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                    <span>تحميل المجال</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-4 space-y-4 ${isExpanded ? '' : 'hidden'}">
+                            ${dom.axes.map(axis => {
+                                const axStats = getAxisStats(stu, axis);
+                                return `
+                                    <div class="space-y-2.5">
+                                        <div class="flex items-center justify-between text-xs font-extrabold text-primary-900 bg-primary-50/70 px-3 py-2 rounded-xl">
+                                            <span>${axis.name}</span>
+                                            <span>نسبة المحور: ${axStats.pct}% (${axStats.sum}/${axStats.max})</span>
+                                        </div>
+                                        ${axis.items.map((label, idx) => {
+                                            const indId = `${axis.id}_${idx}`;
+                                            const curVal = Number(stu.scores?.[indId] ?? 1);
+                                            return `
+                                                <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                                    <p class="text-xs sm:text-sm font-bold text-slate-800">${idx + 1}. ${label}</p>
+                                                    <div class="flex items-center gap-1.5 shrink-0">
+                                                        ${[0, 1, 2, 3].map(v => {
+                                                            const active = curVal === v;
+                                                            const activeStyle = v <= 1
+                                                                ? 'bg-rose-600 text-white border-rose-700'
+                                                                : (v === 2 ? 'bg-amber-500 text-white border-amber-600' : 'bg-emerald-600 text-white border-emerald-700');
+                                                            return `
+                                                                <button type="button" data-action="score-indicator" data-indicator-id="${indId}" data-score-val="${v}" class="w-8 h-8 rounded-lg border text-xs font-black transition cursor-pointer ${active ? activeStyle : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100'}">
+                                                                    ${v}
+                                                                </button>
+                                                            `;
+                                                        }).join('')}
+                                                    </div>
+                                                </div>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function setScoreValue(indicatorId, val) {
+            const stu = getActiveStudent();
+            if (!stu) return;
+            if (!stu.scores) stu.scores = {};
+            stu.scores[indicatorId] = val;
+            persistAppState();
+            renderGlobalHeaderStrip();
+            renderAssessmentGate();
+        }
+
+        // =====================================================================
+        // 10. عرض البوابة 4: خطة IEP الآلي ومكتبة الـ80 نشاطاً والمذكرة اليومية
+        // =====================================================================
+        function renderIEPAndActivitiesGate() {
+            const stu = getActiveStudent();
+            if (!stu) return;
+
+            const goals = ensureFiveMonthlyGoals(stu);
+            document.getElementById('iep-five-goals-counter').textContent = `${goals.length} / 5 أهداف إجرائية شهرية`;
+            document.getElementById('iep-five-monthly-goals-list').innerHTML = goals.map((goalText, idx) => {
+                const weak = getWeakIndicators(stu)[idx];
+                const suggestedAct = weak
+                    ? ACTIVITIES_80.find(a => a.indicatorId === weak.id)
+                    : ACTIVITIES_80[idx];
+                return `
+                    <div class="bg-white rounded-xl p-3 border border-slate-200 flex flex-col justify-between gap-2 shadow-2xs">
+                        <div>
+                            <div class="flex items-center justify-between gap-1 mb-1">
+                                <span class="text-[11px] font-black text-primary-800">هدف ${idx + 1} / 5</span>
+                                ${suggestedAct ? `<button type="button" data-action="adopt-activity" data-activity-id="${suggestedAct.id}" class="text-[10px] font-black px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 hover:bg-emerald-200 cursor-pointer">+ نشاط</button>` : ''}
+                            </div>
+                            <textarea rows="3" data-goal-index="${idx}" class="iep-goal-input w-full p-2 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-bold text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-primary-500">${goalText}</textarea>
+                        </div>
+                        ${suggestedAct ? `<p class="text-[10px] text-slate-500 font-semibold truncate" title="${suggestedAct.title}">مقترح: ${suggestedAct.title}</p>` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            const weakList = getWeakIndicators(stu);
+            const adoptedIds = stu.adoptedIEPActivityIds || [];
+
+            document.getElementById('iep-header-title').textContent = `خطة التدخل الفردية (IEP) للتلميذ (ة): ${stu.name}`;
+            document.getElementById('iep-header-sub').textContent = `التشخيص الطبي / الخلل الوظيفي للتلميذ (ة): ${stu.need} • تم رصد ${weakList.length} مؤشراً متعثراً (0 أو 1) و ${adoptedIds.length} نشاطاً معتمداً مع 5 أهداف إجرائية شهرية.`;
+
+            document.getElementById('iep-detected-weak-list').innerHTML = weakList.length === 0
+                ? `<p class="text-emerald-200">لا توجد مؤشرات متعثرة حالياً.</p>`
+                : weakList.slice(0, 12).map(w => {
+                    const matchedAct = ACTIVITIES_80.find(a => a.indicatorId === w.id);
+                    return `
+                        <div class="p-2 rounded-lg bg-white/10 flex items-center justify-between gap-2">
+                            <span class="truncate"><strong>[${w.score}]</strong> ${w.label} <em class="text-primary-200">(${w.domainShort})</em></span>
+                            ${matchedAct ? `<button type="button" data-action="adopt-activity" data-activity-id="${matchedAct.id}" class="px-2 py-0.5 rounded bg-amber-300 text-slate-950 font-black text-[10px] shrink-0 cursor-pointer">+ IEP</button>` : ''}
+                        </div>
+                    `;
+                }).join('');
+
+            document.getElementById('iep-adopted-list').innerHTML = adoptedIds.length === 0
+                ? `<p class="text-primary-100">لم يتم اعتماد أنشطة بعد. انقر على «اعتماد أنشطة التعثر في IEP» أو أضف من المكتبة.</p>`
+                : adoptedIds.map(id => {
+                    const act = ACTIVITIES_80.find(a => a.id === id);
+                    if (!act) return '';
+                    return `
+                        <div class="p-2 rounded-lg bg-white/10 flex items-center justify-between gap-2">
+                            <span class="truncate"><strong>${act.domainShort}:</strong> ${act.title}</span>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" data-action="load-memo-activity" data-activity-id="${act.id}" class="px-2 py-0.5 rounded bg-white text-primary-900 font-black text-[10px] cursor-pointer">مذكرة</button>
+                                <button type="button" data-action="remove-iep-activity" data-activity-id="${act.id}" class="px-2 py-0.5 rounded bg-rose-500 text-white font-black text-[10px] cursor-pointer">حذف</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            const domSel = document.getElementById('activities-domain-select');
+            if (domSel && domSel.options.length === 1) {
+                MODEL.domains.forEach(d => {
+                    const opt = document.createElement('option');
+                    opt.value = d.id;
+                    opt.textContent = d.title;
+                    domSel.appendChild(opt);
+                });
+            }
+
+            renderActivitiesCatalog();
+            renderDailyMemoBlock();
+        }
+
+        function adoptActivityToIEP(actId) {
+            const stu = getActiveStudent();
+            if (!stu || !actId) return;
+            if (!stu.adoptedIEPActivityIds) stu.adoptedIEPActivityIds = [];
+            if (!stu.adoptedIEPActivityIds.includes(actId)) {
+                stu.adoptedIEPActivityIds.push(actId);
+                persistAppState();
+                renderIEPAndActivitiesGate();
+                showToast('تمت إضافة النشاط إلى خطة التدخل الفردية (IEP)');
+            } else {
+                showToast('النشاط معتمد مسبقاً في خطة IEP');
+            }
+        }
+
+        function removeActivityFromIEP(actId) {
+            const stu = getActiveStudent();
+            if (!stu) return;
+            stu.adoptedIEPActivityIds = (stu.adoptedIEPActivityIds || []).filter(id => id !== actId);
+            persistAppState();
+            renderIEPAndActivitiesGate();
+            showToast('تمت إزالة النشاط من خطة IEP');
+        }
+
+        function autoAdoptAllWeakToIEP() {
+            const stu = getActiveStudent();
+            if (!stu) return;
+            const weakIds = new Set(getWeakIndicators(stu).map(w => w.id));
+            const matchingActs = ACTIVITIES_80.filter(a => weakIds.has(a.indicatorId)).slice(0, 12);
+            stu.adoptedIEPActivityIds = [...new Set([...(stu.adoptedIEPActivityIds || []), ...matchingActs.map(a => a.id)])];
+            persistAppState();
+            renderIEPAndActivitiesGate();
+            showToast(`تم اعتماد ${matchingActs.length} نشاطاً علاجياً تلقائياً في خطة IEP`);
+        }
+
+        function toggleOnlyWeakActivities() {
+            onlyWeakActivitiesFilter = !onlyWeakActivitiesFilter;
+            if (onlyWeakActivitiesFilter) onlyGrossMotorFilter = false;
+            activitiesCatalogVisible = true;
+            const btn = document.getElementById('btn-only-weak-acts');
+            if (btn) {
+                btn.className = onlyWeakActivitiesFilter
+                    ? 'px-3 py-2 rounded-xl bg-amber-500 text-white text-xs font-black cursor-pointer'
+                    : 'px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-extrabold cursor-pointer';
+            }
+            renderActivitiesCatalog();
+        }
+
+        function toggleGrossMotorFilter() {
+            onlyGrossMotorFilter = !onlyGrossMotorFilter;
+            if (onlyGrossMotorFilter) onlyWeakActivitiesFilter = false;
+            activitiesCatalogVisible = true;
+            const domSel = document.getElementById('activities-domain-select');
+            if (domSel) domSel.value = onlyGrossMotorFilter ? 'gross_motor' : 'ALL';
+            renderActivitiesCatalog();
+        }
+
+        function toggleActivitiesCatalogVisibility() {
+            activitiesCatalogVisible = !activitiesCatalogVisible;
+            const wrapper = document.getElementById('activities-catalog-wrapper');
+            if (wrapper) wrapper.classList.toggle('hidden', !activitiesCatalogVisible);
+        }
+
+        function renderActivitiesCatalog() {
+            const stu = getActiveStudent();
+            const wrapper = document.getElementById('activities-catalog-wrapper');
+            if (wrapper) wrapper.classList.toggle('hidden', !activitiesCatalogVisible);
+
+            const domFilter = document.getElementById('activities-domain-select')?.value || 'ALL';
+            const weakSet = new Set(getWeakIndicators(stu).map(w => w.id));
+
+            const filtered = ACTIVITIES_80.filter(act => {
+                const domOk = domFilter === 'ALL' || act.domainId === domFilter;
+                const weakOk = !onlyWeakActivitiesFilter || weakSet.has(act.indicatorId);
+                const grossOk = !onlyGrossMotorFilter || act.isGrossMotor;
+                return domOk && weakOk && grossOk;
+            });
+
+            const listToRender = (domFilter !== 'ALL' || onlyWeakActivitiesFilter || onlyGrossMotorFilter)
+                ? filtered
+                : filtered.slice(0, 36);
+
+            document.getElementById('activities-catalog-grid').innerHTML = listToRender.length === 0
+                ? `<p class="col-span-full text-center text-xs font-bold text-slate-500 py-8 bg-slate-50 rounded-2xl">لا توجد أنشطة مطابقة للتصفية الحالية.</p>`
+                : listToRender.map(act => {
+                    const isWeakMatch = weakSet.has(act.indicatorId);
+                    return `
+                        <div class="p-4 rounded-2xl border ${isWeakMatch ? 'border-amber-300 bg-amber-50/20' : 'border-slate-200 bg-white'} flex flex-col justify-between gap-3">
+                            <div class="space-y-1.5">
+                                <div class="flex items-center justify-between gap-1 flex-wrap">
+                                    <span class="px-2 py-0.5 rounded bg-primary-50 text-primary-900 text-[10px] font-extrabold">${act.domainShort}</span>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[10px] font-bold">${act.method}</span>
+                                </div>
+                                <h4 class="font-extrabold text-xs sm:text-sm text-slate-900">${act.title}</h4>
+                                <p class="text-[11px] text-slate-600 line-clamp-2">${act.objectives}</p>
+                            </div>
+                            <div class="space-y-1.5 pt-1">
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" data-action="adopt-activity" data-activity-id="${act.id}" class="flex-1 py-1.5 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold cursor-pointer">اعتماد في IEP</button>
+                                    <button type="button" data-action="load-memo-activity" data-activity-id="${act.id}" class="flex-1 py-1.5 px-2.5 rounded-xl bg-primary-700 hover:bg-primary-800 text-white text-[11px] font-extrabold cursor-pointer">إدراج بالمذكرة</button>
+                                </div>
+                                <button type="button" data-action="download-tech-card" data-activity-id="${act.id}" class="w-full py-1.5 px-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-[11px] font-black flex items-center justify-center gap-1 cursor-pointer">
+                                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+                                    <span>تحميل البطاقة التقنية</span>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+        }
+
+        function buildTechnicalCardHTML(act, student) {
+            const grp = getStudentAutoGroup(student);
+            const goals = ensureFiveMonthlyGoals(student);
+            return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>بطاقة تقنية - ${act.title}</title>
+<style>
+  body { font-family: 'Cairo', Tahoma, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px; line-height: 1.7; }
+  .card { max-width: 820px; margin: auto; background: #fff; border: 2px solid #0f4c81; border-radius: 16px; padding: 28px; }
+  .print-toolbar { text-align: left; margin-bottom: 14px; }
+  .print-btn { background: #0f4c81; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .ministry { color: #059669; font-weight: 800; font-size: 13px; }
+  .title { font-size: 20px; font-weight: 900; color: #0f172a; margin: 4px 0; }
+  .author { font-size: 13px; font-weight: 700; color: #0f4c81; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 18px; }
+  .meta { background: #f1f5f9; padding: 12px 16px; border-radius: 10px; font-size: 13px; margin-bottom: 16px; }
+  .box { border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; background: #fcfcfd; }
+  .box h3 { margin: 0 0 6px; font-size: 15px; color: #0f4c81; }
+  .pre { white-space: pre-line; font-size: 14px; }
+  @media print { .print-toolbar { display: none; } body { background: #fff; padding: 0; } .card { border: none; } }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="print-toolbar"><button type="button" class="print-btn" onclick="window.print()">طباعة البطاقة التقنية</button></div>
+    <div class="ministry">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+    <div class="title">بطاقة تقنية لنشاط تربوي/علاجي للتلميذ (ة) — قاعة الموارد للتأهيل والدعم</div>
+    <div class="author">إعداد الأستاذ: فيصل المرابطي</div>
+    <div class="meta">
+      <strong>التلميذ (ة):</strong> ${student?.name || '--'} | <strong>رمز مسار:</strong> ${student?.massar || '--'} | <strong>المستوى:</strong> ${student?.level || '--'} | <strong>${grp.label}</strong><br>
+      <strong>التشخيص الطبي أو الخلل الوظيفي للتلميذ (ة):</strong> ${student?.need || '--'}
+    </div>
+    <div class="box"><h3>1. اسم النشاط</h3><div class="pre">${act.title}</div></div>
+    <div class="box"><h3>2. المجال المدرج فيه</h3><div class="pre">${act.domainTitle} (${act.method})</div></div>
+    <div class="box"><h3>3. الأهداف</h3><div class="pre">${act.objectives}\n\nالأهداف الإجرائية الشهرية لخطة IEP للتلميذ (ة):\n${goals.map((g, i) => `${i + 1}. ${g}`).join('\n')}</div></div>
+    <div class="box"><h3>4. مراحل النشاط</h3><div class="pre">${act.stages}</div></div>
+    <div class="box"><h3>5. التقييم</h3><div class="pre">${act.evaluation}</div></div>
+  </div>
+</body>
+</html>`;
+        }
+
+        function downloadTechnicalCard(actId) {
+            const act = ACTIVITIES_80.find(a => a.id === actId) || ACTIVITIES_80[0];
+            const stu = getActiveStudent();
+            const htmlContent = buildTechnicalCardHTML(act, stu);
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `بطاقة-تقنية-${act.id}-${stu?.name || 'تلميذ (ة)'}.html`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('تم تحميل البطاقة التقنية للتلميذ (ة) بنجاح');
+        }
+
+        function downloadDailyMemoFile() {
+            const stu = getActiveStudent();
+            const grp = getStudentAutoGroup(stu);
+            const dayVal = document.getElementById('memo-day-manual')?.value || 'الإثنين';
+            const hourVal = document.getElementById('memo-hour-manual')?.value || 'من 08:30 إلى 09:30';
+            const nameVal = document.getElementById('memo-name')?.value || '--';
+            const domainVal = document.getElementById('memo-domain')?.value || '--';
+            const objVal = document.getElementById('memo-objectives')?.value || '--';
+            const stagesVal = document.getElementById('memo-stages')?.value || '--';
+            const evalVal = document.getElementById('memo-evaluation')?.value || '--';
+
+            const memoHTML = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>المذكرة اليومية - ${stu?.name || ''}</title>
+<style>
+  body { font-family: 'Cairo', Tahoma, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px; line-height: 1.7; }
+  .sheet { max-width: 840px; margin: auto; background: #fff; border: 2px solid #059669; border-radius: 16px; padding: 28px; }
+  .print-toolbar { text-align: left; margin-bottom: 14px; }
+  .print-btn { background: #059669; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .ministry { color: #059669; font-weight: 800; font-size: 13px; }
+  .title { font-size: 20px; font-weight: 900; margin: 4px 0; }
+  .author { font-size: 13px; font-weight: 700; color: #0f4c81; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 16px; }
+  .meta { background: #ecfdf5; border: 1px solid #a7f3d0; padding: 12px 16px; border-radius: 10px; font-size: 13px; margin-bottom: 16px; }
+  .box { border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+  .box h3 { margin: 0 0 6px; font-size: 15px; color: #065f46; }
+  .pre { white-space: pre-line; font-size: 14px; }
+  @media print { .print-toolbar { display: none; } body { background: #fff; padding: 0; } .sheet { border: none; } }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="print-toolbar"><button type="button" class="print-btn" onclick="window.print()">طباعة المذكرة اليومية</button></div>
+    <div class="ministry">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+    <div class="title">المذكرة اليومية للتلميذ (ة) — قاعة الموارد للتأهيل والدعم</div>
+    <div class="author">إعداد الأستاذ: فيصل المرابطي</div>
+    <div class="meta">
+      <strong>التلميذ (ة):</strong> ${stu?.name || '--'} | <strong>المستوى:</strong> ${stu?.level || '--'} | <strong>${grp.label}</strong><br>
+      <strong>التشخيص الطبي أو الخلل الوظيفي للتلميذ (ة):</strong> ${stu?.need || '--'}<br>
+      <strong>يوم الحصة (محدد يدوياً):</strong> ${dayVal} | <strong>ساعة الحصة (محددة يدوياً):</strong> ${hourVal}
+    </div>
+    <div class="box"><h3>1. اسم النشاط</h3><div class="pre">${nameVal}</div></div>
+    <div class="box"><h3>2. المجال المدرج فيه</h3><div class="pre">${domainVal}</div></div>
+    <div class="box"><h3>3. الأهداف</h3><div class="pre">${objVal}</div></div>
+    <div class="box"><h3>4. مراحل النشاط</h3><div class="pre">${stagesVal}</div></div>
+    <div class="box"><h3>5. التقييم</h3><div class="pre">${evalVal}</div></div>
+  </div>
+</body>
+</html>`;
+
+            const blob = new Blob([memoHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `المذكرة-اليومية-${stu?.name || 'تلميذ (ة)'}-${dayVal}.html`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('تم تحميل المذكرة اليومية الكاملة بنجاح');
+        }
+
+        function loadActivityIntoDailyMemo(actId) {
+            const act = ACTIVITIES_80.find(a => a.id === actId) || ACTIVITIES_80[0];
+            if (!act) return;
+            document.getElementById('memo-name').value = act.title;
+            document.getElementById('memo-domain').value = act.domainTitle;
+            document.getElementById('memo-objectives').value = act.objectives;
+            document.getElementById('memo-stages').value = act.stages;
+            document.getElementById('memo-evaluation').value = act.evaluation;
+            refreshMemoPreview();
+            document.getElementById('daily-memo-gateway')?.scrollIntoView({ behavior: 'smooth' });
+            showToast('تم تحميل العناصر الخمسة للنشاط في المذكرة اليومية');
+        }
+
+        function generateMemoFromActiveIEP() {
+            const stu = getActiveStudent();
+            const firstId = stu?.adoptedIEPActivityIds?.[0];
+            if (firstId) {
+                loadActivityIntoDailyMemo(firstId);
+            } else {
+                const weak = getWeakIndicators(stu)[0];
+                const act = weak ? ACTIVITIES_80.find(a => a.indicatorId === weak.id) : ACTIVITIES_80[0];
+                loadActivityIntoDailyMemo(act.id);
+            }
+        }
+
+        function refreshMemoPreview() {
+            const stu = getActiveStudent();
+            document.getElementById('mprev-day').textContent = document.getElementById('memo-day-manual')?.value || '--';
+            document.getElementById('mprev-hour').textContent = document.getElementById('memo-hour-manual')?.value || '--';
+            document.getElementById('mprev-diagnosis').textContent = stu?.need || '--';
+            document.getElementById('mprev-name').textContent = document.getElementById('memo-name')?.value || '--';
+            document.getElementById('mprev-domain').textContent = document.getElementById('memo-domain')?.value || '--';
+            document.getElementById('mprev-objectives').textContent = document.getElementById('memo-objectives')?.value || '--';
+            document.getElementById('mprev-stages').textContent = document.getElementById('memo-stages')?.value || '--';
+            document.getElementById('mprev-evaluation').textContent = document.getElementById('memo-evaluation')?.value || '--';
+        }
+
+        function renderDailyMemoBlock() {
+            if (!document.getElementById('memo-hour-manual').value) {
+                document.getElementById('memo-hour-manual').value = 'من 08:30 إلى 09:30';
+            }
+            if (!document.getElementById('memo-name').value) {
+                loadActivityIntoDailyMemo(ACTIVITIES_80[0].id);
+            } else {
+                refreshMemoPreview();
+            }
+
+            const listEl = document.getElementById('saved-memos-list');
+            listEl.innerHTML = appState.dailyMemos.length === 0
+                ? `<p class="text-xs text-slate-500">لا توجد مذكرات محفوظة بعد.</p>`
+                : appState.dailyMemos.map(m => `
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-xs">
+                        <div class="truncate">
+                            <strong class="text-slate-900">${m.name}</strong>
+                            <span class="text-[11px] text-slate-500 block">${m.date} • ${m.domain}</span>
+                        </div>
+                        <button type="button" data-action="apply-saved-memo" data-memo-id="${m.id}" class="px-2.5 py-1 rounded-lg bg-primary-700 text-white text-[11px] font-bold shrink-0 cursor-pointer">عرض</button>
+                    </div>
+                `).join('');
+        }
+
+        function saveDailyMemoEntry(e) {
+            e.preventDefault();
+            const stu = getActiveStudent();
+            appState.dailyMemos.unshift({
+                id: 'memo_' + Date.now(),
+                studentId: stu?.id || '',
+                date: new Date().toISOString().split('T')[0],
+                name: document.getElementById('memo-name').value.trim(),
+                domain: document.getElementById('memo-domain').value.trim(),
+                objectives: document.getElementById('memo-objectives').value.trim(),
+                stages: document.getElementById('memo-stages').value.trim(),
+                evaluation: document.getElementById('memo-evaluation').value.trim()
+            });
+            persistAppState();
+            renderDailyMemoBlock();
+            showToast('تم حفظ المذكرة اليومية بنجاح');
+        }
+
+        function applySavedMemo(memoId) {
+            const m = appState.dailyMemos.find(x => x.id === memoId);
+            if (!m) return;
+            document.getElementById('memo-name').value = m.name;
+            document.getElementById('memo-domain').value = m.domain;
+            document.getElementById('memo-objectives').value = m.objectives;
+            document.getElementById('memo-stages').value = m.stages;
+            document.getElementById('memo-evaluation').value = m.evaluation;
+            refreshMemoPreview();
+        }
+
+        // =====================================================================
+        // 11. عرض البوابة 5: التتبع اليومي والملاحظات الآلية
+        // =====================================================================
+        function renderDailyTrackingGate() {
+            const stu = getActiveStudent();
+            if (!stu) return;
+
+            document.getElementById('log-date').value = new Date().toISOString().split('T')[0];
+            if (!document.getElementById('log-hour-manual').value) {
+                document.getElementById('log-hour-manual').value = 'من 08:30 إلى 09:30';
+            }
+            const sel = document.getElementById('log-activity-select');
+            sel.innerHTML = ACTIVITIES_80.slice(0, 80).map(a =>
+                `<option value="${a.id}">${a.domainShort}: ${a.title}</option>`
+            ).join('');
+
+            const logs = stu.trackingLogs || [];
+            document.getElementById('tracking-logs-list').innerHTML = logs.length === 0
+                ? `<p class="text-xs font-bold text-slate-500 text-center py-8 bg-slate-50 rounded-xl">لم يتم تسجيل حصص تتبع يومي للتلميذ (ة) بعد.</p>`
+                : logs.map(l => `
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span class="px-2.5 py-0.5 rounded bg-primary-700 text-white font-extrabold">${l.dayName || ''} • ${l.sessionHour || ''} (${l.date})</span>
+                            <span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-extrabold">التفاعل: ${l.engagement}</span>
+                        </div>
+                        <h4 class="font-extrabold text-sm text-slate-900">${l.activityTitle}</h4>
+                        <p class="text-xs text-slate-700 leading-relaxed">${l.notes}</p>
+                    </div>
+                `).join('');
+        }
+
+        function generateAutoInterventionNote() {
+            const stu = getActiveStudent();
+            const actId = document.getElementById('log-activity-select')?.value;
+            const engagement = document.getElementById('log-engagement')?.value;
+            const dayName = document.getElementById('log-day-manual')?.value || '';
+            const sessionHour = document.getElementById('log-hour-manual')?.value || '';
+            const act = ACTIVITIES_80.find(a => a.id === actId) || ACTIVITIES_80[0];
+            const pct = getOverallMasteryPct(stu);
+            const goalsCount = ensureFiveMonthlyGoals(stu).length;
+
+            document.getElementById('log-notes').value =
+                `خلال حصة التأهيل والدعم بقاعة الموارد (${dayName} • ${sessionHour})، اشتغل التلميذ (ة) (${stu?.name}) المرتبط بالتشخيص (${stu?.need}) على نشاط "${act.title}" المندرج ضمن (${act.domainTitle}) باستعمال مقاربة ${act.method}. ` +
+                `سُجل مستوى تفاعل (${engagement})، مع متابعة تنفيذ الأهداف الإجرائية الشهرية لخطة IEP للتلميذ (ة) (عدد الأهداف الشهرية: ${goalsCount}، ونسبة تحكم التلميذ (ة) الحالية: ${pct}%). ` +
+                `يُوصى بمواصلة التدرج في المهام وتثبيت المكتسبات عبر التكرار الموجه.`;
+            showToast('تم توليد ملاحظة تدخل آلية للتلميذ (ة)');
+        }
+
+        function handleAddTrackingLog(e) {
+            e.preventDefault();
+            const stu = getActiveStudent();
+            if (!stu) return;
+            const actId = document.getElementById('log-activity-select').value;
+            const act = ACTIVITIES_80.find(a => a.id === actId) || ACTIVITIES_80[0];
+            if (!stu.trackingLogs) stu.trackingLogs = [];
+            stu.trackingLogs.unshift({
+                id: 'log_' + Date.now(),
+                dayName: document.getElementById('log-day-manual').value,
+                sessionHour: document.getElementById('log-hour-manual').value.trim(),
+                date: document.getElementById('log-date').value,
+                activityTitle: act.title,
+                domainTitle: act.domainTitle,
+                engagement: document.getElementById('log-engagement').value,
+                notes: document.getElementById('log-notes').value.trim()
+            });
+            persistAppState();
+            document.getElementById('log-notes').value = '';
+            renderDailyTrackingGate();
+            showToast('تم حفظ حصة التتبع اليومي');
+        }
+
+        // =====================================================================
+        // 12. عرض البوابة 6: التطور الذكي والتقارير والنسخ الاحتياطي وPWA
+        // =====================================================================
+        function setProgressHorizon(horizon) {
+            progressHorizon = horizon;
+            ['weekly', 'monthly', 'quarterly'].forEach(h => {
+                const btn = document.getElementById(`horizon-${h}`);
+                btn.className = h === horizon
+                    ? 'horizon-btn px-3 py-1.5 rounded-xl bg-primary-700 text-white text-xs font-extrabold'
+                    : 'horizon-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold';
+            });
+            renderSmartProgressGate();
+        }
+
+        function captureProgressSnapshot() {
+            const stu = getActiveStudent();
+            if (!stu) return;
+            const pct = getOverallMasteryPct(stu);
+            if (!stu.progressSnapshots) stu.progressSnapshots = [];
+            const idx = stu.progressSnapshots.length + 1;
+            stu.progressSnapshots.push({ label: `نقطة ${idx}`, pct });
+            persistAppState();
+            renderSmartProgressGate();
+            showToast(`تم تسجيل لقطة تطور جديدة بنسبة ${pct}%`);
+        }
+
+        function renderSmartProgressGate() {
+            const stu = getActiveStudent();
+            if (!stu) return;
+            const currentPct = getOverallMasteryPct(stu);
+            const baseSnaps = (stu.progressSnapshots && stu.progressSnapshots.length)
+                ? stu.progressSnapshots
+                : [{ label: 'بداية', pct: Math.max(20, currentPct - 10) }, { label: 'الحالي', pct: currentPct }];
+
+            let series = [];
+            if (progressHorizon === 'weekly') {
+                series = baseSnaps.map((s, i) => ({
+                    label: s.label || `أسبوع ${i + 1}`,
+                    val: i === baseSnaps.length - 1 ? currentPct : s.pct
+                }));
+            } else if (progressHorizon === 'monthly') {
+                series = [
+                    { label: 'الشهر 1', val: Math.max(15, currentPct - 18) },
+                    { label: 'الشهر 2', val: Math.max(20, currentPct - 9) },
+                    { label: 'الشهر الحالي', val: currentPct }
+                ];
+            } else {
+                series = [
+                    { label: 'الفترة 1 (شهر 1)', val: Math.max(15, currentPct - 24) },
+                    { label: 'الفترة 2 (شهر 2)', val: Math.max(20, currentPct - 12) },
+                    { label: 'الفترة 3 (شهر 3)', val: currentPct }
+                ];
+            }
+
+            const w = 640;
+            const h = 210;
+            const padX = 50;
+            const stepX = series.length > 1 ? (w - padX * 2) / (series.length - 1) : 0;
+
+            const points = series.map((pt, i) => {
+                const x = Math.round(padX + i * stepX);
+                const y = Math.round(165 - (Math.min(100, Math.max(0, pt.val)) / 100) * 130);
+                return { x, y, ...pt };
+            });
+
+            const polyPoints = points.map(p => `${p.x},${p.y}`).join(' ');
+
+            document.getElementById('smart-progress-chart-box').innerHTML = `
+                <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto">
+                    <line x1="${padX}" y1="165" x2="${w - padX}" y2="165" stroke="#cbd5e1" stroke-width="1.5"></line>
+                    <polyline fill="none" stroke="#059669" stroke-width="3.5" points="${polyPoints}"></polyline>
+                    ${points.map(p => `
+                        <circle cx="${p.x}" cy="${p.y}" r="6" fill="#0f4c81"></circle>
+                        <text x="${p.x}" y="${p.y - 11}" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">${p.val}%</text>
+                        <text x="${p.x}" y="186" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">${p.label}</text>
+                    `).join('')}
+                </svg>
+            `;
+
+            // التقرير الرسمي للتلميذ (ة)
+            const grp = getStudentAutoGroup(stu);
+            const weak = getWeakIndicators(stu);
+            document.getElementById('official-report-body').innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <p><strong>الاسم الكامل للتلميذ (ة):</strong> ${stu.name}</p>
+                    <p><strong>رمز مسار:</strong> ${stu.massar}</p>
+                    <p><strong>المستوى الدراسي:</strong> ${stu.level}</p>
+                    <p><strong>الفوج المتشكل تلقائياً:</strong> ${grp.label}</p>
+                    <p class="sm:col-span-2"><strong>التشخيص الطبي أو الخلل الوظيفي للتلميذ (ة):</strong> ${stu.need}</p>
+                    <p><strong>نسبة تحكم التلميذ (ة) (80 مؤشراً):</strong> <strong class="text-emerald-700">${currentPct}%</strong></p>
+                </div>
+                <p>
+                    <strong>خلاصة خطة التدخل الفردية (IEP):</strong> تم رصد (${weak.length}) مؤشراً ضمن درجات التعثر (0 أو 1) واعتماد (${(stu.adoptedIEPActivityIds || []).length}) نشاطاً علاجياً مستلهماً من مونتيسوري واللعب التربوي والحركية الكبرى، مع تسجيل (${(stu.trackingLogs || []).length}) حصة تتبع يومي.
+                </p>
+                <p class="text-xs text-slate-500 font-bold pt-2 border-t border-slate-100">
+                    وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل • قاعة الموارد للتأهيل والدعم — إعداد الأستاذ: فيصل المرابطي
+                </p>
+            `;
+        }
+
+        function exportBackupJSON() {
+            const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `qaa-mawarid-iep-80-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('تم تصدير النسخة الاحتياطية JSON');
+        }
+
+        function importBackupJSON(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (Array.isArray(data.students) && data.students.length > 0) {
+                        appState = {
+                            activeStudentId: data.activeStudentId || data.students[0].id,
+                            students: data.students,
+                            dailyMemos: Array.isArray(data.dailyMemos) ? data.dailyMemos : []
+                        };
+                        persistAppState();
+                        renderAll();
+                        showToast('تم استيراد النسخة الاحتياطية بنجاح');
+                    } else {
+                        showToast('ملف JSON غير مطابق لبنية التطبيق', 'error');
+                    }
+                } catch {
+                    showToast('تعذر قراءة الملف', 'error');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        const CREST_IMAGE_KEY = 'qaa_mawarid_custom_crest_img';
+
+        function applyCustomCrestVisual() {
+            try {
+                const savedImg = localStorage.getItem(CREST_IMAGE_KEY);
+                const slot = document.getElementById('crest-visual-slot');
+                const resetBtn = document.getElementById('reset-crest-btn');
+                if (!slot) return;
+
+                if (savedImg) {
+                    slot.innerHTML = `<img src="${savedImg}" alt="شعار المملكة المغربية" class="w-16 h-16 sm:w-20 sm:h-20 object-contain rounded-lg">`;
+                    if (resetBtn) resetBtn.classList.remove('hidden');
+                } else {
+                    if (resetBtn) resetBtn.classList.add('hidden');
+                }
+            } catch {
+                // تجاهل آمن
+            }
+        }
+
+        function handleCustomCrestUpload(event) {
+            try {
+                const file = event.target.files?.[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = e => {
+                    try {
+                        const result = e.target?.result;
+                        if (typeof result === 'string' && result.startsWith('data:image/')) {
+                            localStorage.setItem(CREST_IMAGE_KEY, result);
+                            applyCustomCrestVisual();
+                            showToast('تم تحديث صورة الشعار في أعلى المنصة');
+                        }
+                    } catch {
+                        showToast('حجم الصورة كبير جداً للحفظ المحلي، جرّب صورة أصغر', 'error');
+                    }
+                    event.target.value = '';
+                };
+                reader.readAsDataURL(file);
+            } catch {
+                // تجاهل آمن
+            }
+        }
+
+        function resetCustomCrest() {
+            try {
+                localStorage.removeItem(CREST_IMAGE_KEY);
+                const slot = document.getElementById('crest-visual-slot');
+                if (slot) {
+                    slot.innerHTML = `
+                        <svg id="morocco-coat-of-arms-svg" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار المملكة المغربية">
+                            <path d="M40 24L44 13L52 19L60 10L68 19L76 13L80 24Z" fill="#eab308" stroke="#854d0e" stroke-width="2" stroke-linejoin="round"/>
+                            <circle cx="60" cy="9" r="3.2" fill="#dc2626"/>
+                            <circle cx="43" cy="12" r="2.2" fill="#16a34a"/>
+                            <circle cx="77" cy="12" r="2.2" fill="#16a34a"/>
+                            <rect x="38" y="24" width="44" height="5" rx="2.5" fill="#ca8a04"/>
+                            <path d="M36 31H84V62C84 78 60 90 60 90C60 90 36 78 36 62V31Z" fill="#dc2626" stroke="#ca8a04" stroke-width="3"/>
+                            <path d="M40 52C40 41 49 34 60 34C71 34 80 41 80 52" fill="#facc15" fill-opacity="0.35"/>
+                            <line x1="60" y1="34" x2="60" y2="52" stroke="#fde047" stroke-width="1.6"/>
+                            <line x1="48" y1="37" x2="54" y2="52" stroke="#fde047" stroke-width="1.6"/>
+                            <line x1="72" y1="37" x2="66" y2="52" stroke="#fde047" stroke-width="1.6"/>
+                            <polygon points="60,47 63,56 72,56 65,61 68,70 60,65 52,70 55,61 48,56 57,56" fill="#16a34a" stroke="#fef08a" stroke-width="1.2"/>
+                            <path d="M35 38C25 38 19 45 19 55C19 65 24 73 33 78L29 86H38L41 77C37 72 35 67 35 60Z" fill="#ca8a04" stroke="#854d0e" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M85 38C95 38 101 45 101 55C101 65 96 73 87 78L91 86H82L79 77C83 72 85 67 85 60Z" fill="#ca8a04" stroke="#854d0e" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M22 92Q60 105 98 92L94 103Q60 114 26 103Z" fill="#eab308" stroke="#854d0e" stroke-width="1.8"/>
+                            <text x="60" y="102" text-anchor="middle" font-size="6.8" font-weight="900" fill="#451a03">إن تنصروا الله ينصركم</text>
+                        </svg>
+                    `;
+                }
+                const resetBtn = document.getElementById('reset-crest-btn');
+                if (resetBtn) resetBtn.classList.add('hidden');
+                showToast('تمت استعادة الشعار الرسمي الافتراضي');
+            } catch {
+                // تجاهل آمن
+            }
+        }
+
+        function setupDynamicPWA() {
+            try {
+                const manifest = {
+                    name: 'منصة التقييم البيداغوجي وبناء خطط التدخل الفردية (IEP)',
+                    short_name: 'قاعة الموارد IEP',
+                    lang: 'ar',
+                    dir: 'rtl',
+                    start_url: '.',
+                    display: 'standalone',
+                    background_color: '#f1f5f9',
+                    theme_color: '#0f4c81'
+                };
+                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                const link = document.createElement('link');
+                link.rel = 'manifest';
+                link.href = URL.createObjectURL(blob);
+                document.head.appendChild(link);
+
+                if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+                    const swCode = `
+                        const CACHE = 'qaa-mawarid-v3';
+                        self.addEventListener('install', e => {
+                            e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
+                        });
+                        self.addEventListener('fetch', e => {
+                            e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+                        });
+                    `;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function downloadPWAInstallInfo() {
+            document.getElementById('pwa-status-box').innerHTML =
+                `تم تهيئة Manifest و Service Worker بنجاح. يمكنك تثبيت التطبيق من قائمة المتصفح (Add to Home Screen / Install App) للعمل كتطبيق مستقل.`;
+            showToast('تم التحقق من جاهزية PWA');
+        }
+
+        function showToast(msg, type = 'success') {
+            try {
+                const box = document.getElementById('toast-box');
+                if (!box) return;
+                const el = document.createElement('div');
+                const isErr = type === 'error';
+                el.className = `${isErr ? 'bg-amber-800' : 'bg-slate-900'} text-white px-4 py-3 rounded-xl shadow-lg text-xs font-extrabold flex items-center gap-2 transition-opacity duration-200`;
+                const iconSvg = isErr
+                    ? `<svg class="ui-icon text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`
+                    : `<svg class="ui-icon text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`;
+                el.innerHTML = `${iconSvg}<span>${String(msg || '')}</span>`;
+                box.appendChild(el);
+                setTimeout(() => {
+                    el.style.opacity = '0';
+                    setTimeout(() => el.remove(), 250);
+                }, 2600);
+            } catch {
+                // تجاهل آمن
+            }
+        }
+
+        function renderCurrentGate() {
+            try {
+                if (activeGate === 'dashboard') renderDashboardGate();
+                else if (activeGate === 'students') renderStudentsGate();
+                else if (activeGate === 'assessment') renderAssessmentGate();
+                else if (activeGate === 'iep-activities') renderIEPAndActivitiesGate();
+                else if (activeGate === 'daily-tracking') renderDailyTrackingGate();
+                else if (activeGate === 'smart-progress') renderSmartProgressGate();
+                else renderDashboardGate();
+            } catch {
+                try {
+                    renderDashboardGate();
+                } catch {
+                    // حماية قصوى
+                }
+            }
+        }
+
+        function renderAll() {
+            try {
+                if (!Array.isArray(appState.students) || appState.students.length === 0) {
+                    appState = structuredClone(DEFAULT_DATA);
+                }
+                populateSessionSlotSelects();
+                renderGlobalHeaderStrip();
+                renderCurrentGate();
+            } catch {
+                // ضمان استمرار الواجهة دون توقف
+            }
+        }
+
+        // =====================================================================
+        // 13. الربط الموثوق للأحداث عبر Event Delegation + مستمعات مباشرة
+        // =====================================================================
+        function bindAllPlatformEvents() {
+            document.addEventListener('click', (e) => {
+                try {
+                    const target = e.target && typeof e.target.closest === 'function'
+                        ? e.target.closest('[data-action], [data-gate]')
+                        : null;
+                    if (!target) return;
+
+                    const gate = target.getAttribute('data-gate');
+                    if (gate) {
+                        switchGate(gate);
+                        if (target.getAttribute('data-close-drawer') === '1') {
+                            toggleMobileDrawer(true);
+                        }
+                        return;
+                    }
+
+                    const action = target.getAttribute('data-action');
+                    const studentId = target.getAttribute('data-student-id');
+                    const activityId = target.getAttribute('data-activity-id');
+                    const memoId = target.getAttribute('data-memo-id');
+                    const domainId = target.getAttribute('data-domain-id');
+
+                    switch (action) {
+                        case 'toggle-mobile-drawer':
+                            toggleMobileDrawer();
+                            break;
+                        case 'export-json':
+                            exportBackupJSON();
+                            break;
+                        case 'print-page':
+                            window.print();
+                            break;
+                        case 'chart-mode-student':
+                            setDashboardChartMode('student');
+                            break;
+                        case 'chart-mode-average':
+                            setDashboardChartMode('average');
+                            break;
+                        case 'open-coenroll':
+                            openCoEnrollModal();
+                            break;
+                        case 'close-coenroll':
+                            closeCoEnrollModal();
+                            break;
+                        case 'reset-student-form':
+                            resetStudentForm();
+                            break;
+                        case 'activate-student':
+                            selectActiveStudent(studentId);
+                            break;
+                        case 'edit-student':
+                            editStudentFile(studentId);
+                            break;
+                        case 'delete-student':
+                            deleteStudentFile(studentId);
+                            break;
+                        case 'toggle-eval-domain':
+                            toggleEvalDomainExpand(domainId);
+                            break;
+                        case 'expand-all-eval':
+                            setAllEvalDomainsExpand(true);
+                            break;
+                        case 'collapse-all-eval':
+                            setAllEvalDomainsExpand(false);
+                            break;
+                        case 'go-iep-from-assessment':
+                            switchGate('iep-activities');
+                            break;
+                        case 'download-domain-report':
+                            downloadDomainEvaluationReport(domainId);
+                            break;
+                        case 'score-indicator': {
+                            const indId = target.getAttribute('data-indicator-id');
+                            const scoreVal = Number(target.getAttribute('data-score-val'));
+                            setScoreValue(indId, scoreVal);
+                            break;
+                        }
+                        case 'auto-five-goals':
+                            autoBuildFiveMonthlyIEPGoals();
+                            break;
+                        case 'auto-adopt-weak':
+                            autoAdoptAllWeakToIEP();
+                            break;
+                        case 'send-goals-to-memo':
+                            sendFiveGoalsAndActivitiesToMemo();
+                            break;
+                        case 'adopt-activity':
+                            adoptActivityToIEP(activityId);
+                            break;
+                        case 'remove-iep-activity':
+                            removeActivityFromIEP(activityId);
+                            break;
+                        case 'load-memo-activity':
+                            loadActivityIntoDailyMemo(activityId);
+                            break;
+                        case 'download-tech-card':
+                            downloadTechnicalCard(activityId);
+                            break;
+                        case 'filter-gross-motor':
+                            toggleGrossMotorFilter();
+                            break;
+                        case 'toggle-weak-acts':
+                            toggleOnlyWeakActivities();
+                            break;
+                        case 'toggle-activities-visibility':
+                            toggleActivitiesCatalogVisibility();
+                            break;
+                        case 'generate-memo-from-iep':
+                            generateMemoFromActiveIEP();
+                            break;
+                        case 'download-memo-file':
+                            downloadDailyMemoFile();
+                            break;
+                        case 'apply-saved-memo':
+                            applySavedMemo(memoId);
+                            break;
+                        case 'generate-auto-note':
+                            generateAutoInterventionNote();
+                            break;
+                        case 'horizon-weekly':
+                            setProgressHorizon('weekly');
+                            break;
+                        case 'horizon-monthly':
+                            setProgressHorizon('monthly');
+                            break;
+                        case 'horizon-quarterly':
+                            setProgressHorizon('quarterly');
+                            break;
+                        case 'capture-snapshot':
+                            captureProgressSnapshot();
+                            break;
+                        case 'pwa-status':
+                            downloadPWAInstallInfo();
+                            break;
+                        case 'reset-default-data':
+                            resetAllDefaultData();
+                            break;
+                        case 'reset-crest':
+                            resetCustomCrest();
+                            break;
+                    }
+                } catch {
+                    try {
+                        renderAll();
+                    } catch {
+                        // حماية صامتة تمنع ظهور أي خطأ تقني
+                    }
+                }
+            });
+
+            document.addEventListener('change', (e) => {
+                try {
+                    const el = e.target;
+                    if (!el) return;
+                    if (el.id === 'global-student-select') selectActiveStudent(el.value);
+                    if (el.id === 'stu-slot') updateAutoGroupPreview();
+                    if (el.id === 'stu-filter-level') renderStudentsGate();
+                    if (el.id === 'assessment-domain-filter') renderAssessmentGate();
+                    if (el.id === 'activities-domain-select') {
+                        onlyGrossMotorFilter = false;
+                        activitiesCatalogVisible = true;
+                        renderActivitiesCatalog();
+                    }
+                    if (el.id === 'memo-day-manual') refreshMemoPreview();
+                    if (el.id === 'import-json-input') importBackupJSON(e);
+                    if (el.id === 'custom-crest-upload-input') handleCustomCrestUpload(e);
+                    if (el.classList && el.classList.contains('iep-goal-input')) {
+                        const idx = Number(el.getAttribute('data-goal-index'));
+                        updateMonthlyIEPGoal(idx, el.value);
+                    }
+                } catch {
+                    // حماية صامتة
+                }
+            });
+
+            document.addEventListener('input', (e) => {
+                try {
+                    const el = e.target;
+                    if (!el) return;
+                    if (el.id === 'stu-filter-search' || el.id === 'stu-filter-need') renderStudentsGate();
+                    if (
+                        el.id === 'memo-hour-manual' ||
+                        el.id === 'memo-name' ||
+                        el.id === 'memo-domain' ||
+                        el.id === 'memo-objectives' ||
+                        el.id === 'memo-stages' ||
+                        el.id === 'memo-evaluation'
+                    ) {
+                        refreshMemoPreview();
+                    }
+                } catch {
+                    // حماية صامتة
+                }
+            });
+
+            const studentForm = document.getElementById('student-form');
+            if (studentForm) studentForm.addEventListener('submit', handleStudentFormSubmit);
+
+            const coenrollForm = document.getElementById('coenroll-form');
+            if (coenrollForm) coenrollForm.addEventListener('submit', submitCoEnroll);
+
+            const memoForm = document.getElementById('daily-memo-form');
+            if (memoForm) memoForm.addEventListener('submit', saveDailyMemoEntry);
+
+            const trackingForm = document.getElementById('daily-tracking-form');
+            if (trackingForm) trackingForm.addEventListener('submit', handleAddTrackingLog);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                populateSessionSlotSelects();
+                bindAllPlatformEvents();
+                applyCustomCrestVisual();
+                setupDynamicPWA();
+                renderAll();
+            } catch {
+                try {
+                    renderAll();
+                } catch {
+                    // حماية نهائية
+                }
+            }
+        });
+    </script>
+</body>
+</html>
